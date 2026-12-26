@@ -1,1 +1,454 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MusicOpenPad — Manuale: Schermata Composer</title>
+<style>
+  :root{
+    --bg:#12131C;
+    --card:#1E202E;
+    --card2:#181A26;
+    --cyan:#00E5FF;
+    --green:#00E676;
+    --gold:#FFD700;
+    --red:#FF5252;
+    --purple:#B388FF;
+    --txt:#F3F4F6;
+    --muted:#B0BEC5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    line-height:1.55;
+    padding:20px 14px 60px;
+  }
+  .wrap{max-width:900px;margin:0 auto}
 
+  header{text-align:center;margin-bottom:26px}
+  header h1{color:var(--cyan);font-size:1.7rem;letter-spacing:.3px;margin-bottom:6px}
+  header p{color:var(--muted);font-size:.9rem}
+  .badge{
+    display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;
+    border:1px solid rgba(0,229,255,.45);background:rgba(0,229,255,.08);
+    color:var(--cyan);font-size:.72rem;font-weight:700;letter-spacing:.5px
+  }
+
+  nav.toc{
+    background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;
+    padding:14px 16px;margin-bottom:26px
+  }
+  nav.toc b{display:block;color:var(--gold);font-size:.82rem;margin-bottom:8px;letter-spacing:.5px}
+  nav.toc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  nav.toc a{
+    display:inline-block;text-decoration:none;color:var(--txt);font-size:.8rem;font-weight:600;
+    padding:6px 12px;border-radius:10px;background:#252838;border:1px solid rgba(255,255,255,.07)
+  }
+  nav.toc a:hover{border-color:var(--cyan);color:var(--cyan)}
+
+  section{
+    background:var(--card);border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;padding:18px 16px;margin-bottom:18px
+  }
+  h2{
+    color:var(--gold);font-size:1.15rem;margin-bottom:12px;
+    border-bottom:1px solid rgba(255,255,255,.09);padding-bottom:8px
+  }
+  h3{color:var(--green);font-size:1rem;margin:16px 0 8px}
+  h4{color:var(--purple);font-size:.92rem;margin:14px 0 6px}
+  p{font-size:.9rem;color:var(--txt);margin-bottom:10px}
+  .muted{color:var(--muted);font-size:.85rem}
+
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}
+  table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:460px}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+  th{color:var(--cyan);font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.4px;background:rgba(255,255,255,.03)}
+  tr:last-child td{border-bottom:none}
+  td strong{color:#fff}
+  .chip{
+    display:inline-block;padding:1px 8px;border-radius:8px;font-size:.7rem;font-weight:700;
+    background:rgba(0,230,118,.12);border:1px solid rgba(0,230,118,.4);color:var(--green)
+  }
+  .chip.pro{background:rgba(255,215,0,.12);border-color:rgba(255,215,0,.45);color:var(--gold)}
+
+  ol,ul{padding-left:20px;font-size:.9rem}
+  li{margin-bottom:7px}
+  ol.steps{counter-reset:s}
+  ol.steps>li::marker{color:var(--green);font-weight:700}
+
+  .callout{
+    border-left:4px solid var(--cyan);background:rgba(0,229,255,.07);
+    padding:10px 14px;border-radius:0 10px 10px 0;font-size:.85rem;margin:12px 0
+  }
+  .callout.warn{border-color:var(--gold);background:rgba(255,215,0,.07)}
+  .callout b{color:var(--cyan)}
+  .callout.warn b{color:var(--gold)}
+
+  .grid-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+  .mini{
+    background:var(--card2);border:1px solid rgba(255,255,255,.08);border-radius:11px;
+    padding:10px 12px;font-size:.78rem
+  }
+  .mini b{display:block;color:var(--cyan);font-size:.8rem;margin-bottom:4px}
+  .mini.gold b{color:var(--gold)}
+  .mini.green b{color:var(--green)}
+  .mini.purple b{color:var(--purple)}
+
+  footer{text-align:center;margin-top:28px;color:var(--muted);font-size:.8rem}
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  footer a:hover{text-decoration:underline}
+  @media (max-width:420px){
+    header h1{font-size:1.4rem}
+    h2{font-size:1.05rem}
+    table{font-size:.78rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>🎛️ MusicOpenPad — Manuale</h1>
+    <p>Schermata 1: <strong>Composer</strong> (griglia Pad) — guida completa</p>
+    <span class="badge">DOCUMENTAZIONE UFFICIALE</span>
+  </header>
+
+  <nav class="toc">
+    <b>INDICE</b>
+    <ul>
+      <li><a href="#struttura">Struttura</a></li>
+      <li><a href="#bottoni">Bottoni</a></li>
+      <li><a href="#menu">Menu ⋮</a></li>
+      <li><a href="#griglia">Griglia Pad</a></li>
+      <li><a href="#pads">I 20 Pad</a></li>
+      <li><a href="#parametri">Parametri Pad</a></li>
+      <li><a href="#master">Audio Master</a></li>
+      <li><a href="#comporre">Come comporre</a></li>
+      <li><a href="#demo">Demo online</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===================== STRUTTURA ===================== -->
+  <section id="struttura">
+    <h2>1. Struttura della schermata</h2>
+    <p>La schermata è divisa in <strong>4 zone</strong> verticali:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Zona</th><th>Contenuto</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A. Barra 1</strong></td><td><code>PRO ACTIVE</code> · <code>🎸 Preset ▾</code> · <code>↻</code> (reset)</td></tr>
+          <tr><td><strong>B. Barra 2</strong></td><td><code>♪ Sequencer</code> · <code>◉ REC</code> · <code>■ STOP</code> · <code>⋮</code></td></tr>
+          <tr><td><strong>C. Griglia centrale</strong></td><td>20 Pad (4 colonne × 5 righe) + pulsantino <code>♪ Scala</code> sotto ogni pad</td></tr>
+          <tr><td><strong>D. Barra inferiore</strong></td><td><code>🎶 Brano: &lt;nome progetto&gt;</code> + <code>📊</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== BOTTONI ===================== -->
+  <section id="bottoni">
+    <h2>2. Tutti i bottoni</h2>
+
+    <h3>Barra superiore (1ª riga)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Bottone</th><th>Cosa fa</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>PRO ACTIVE</strong></td>
+            <td>Indica che la versione <strong>Pro</strong> è attiva. Se non è Pro mostra <code>PRO</code> e al tocco apre il <strong>Paywall</strong> per sbloccare le funzioni a pagamento (taglio waveform, delay, riverbero, LPF, colori pad, registrazione da microfono, import illimitati).</td>
+          </tr>
+          <tr>
+            <td><strong>🎸 Preset ▾</strong></td>
+            <td>Apre il menu dei kit preconfigurati: <em>Load Rocks Instruments, 01 Rock / Hard Rock Kit, 02 Lo-Fi Chill &amp; Hip-Hop Kit, 03 Funk &amp; Disco Groove Kit, 04 Jazz &amp; Swing Acoustic Kit, 05 Heavy Metal &amp; Shred Kit</em>. Selezionandone uno vengono <strong>rinominati e ricolorati tutti i 20 pad</strong> con gli strumenti del kit scelto (cambia anche il nome del brano).</td>
+          </tr>
+          <tr>
+            <td><strong>↻</strong> (cerchio verde)</td>
+            <td><strong>Reset progetto</strong>: riporta la schermata allo stato iniziale (pad di default, volumi ed effetti azzerati). Annulla le modifiche non esportate.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Barra controlli (2ª riga)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Bottone</th><th>Cosa fa</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>♪ Sequencer</strong> (bordo viola)</td>
+            <td>Passa alla <strong>schermata Sequencer</strong> (step-sequencer, pattern A/B/C/D, timeline del brano).</td>
+          </tr>
+          <tr>
+            <td><strong>◉ REC</strong></td>
+            <td>Avvia/ferma la <strong>registrazione del brano suonato a mano</strong>. Mentre registra il bordo diventa rosso e il testo mostra il timer: <code>REC (12s)</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>■ STOP</strong></td>
+            <td><strong>Panico audio</strong>: ferma il sequencer e silenzia immediatamente tutte le voci audio in riproduzione.</td>
+          </tr>
+          <tr>
+            <td><strong>⋮</strong></td>
+            <td>Menu completo delle funzioni (vedi sezione seguente).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Barra inferiore</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Elemento</th><th>Significato</th></tr></thead>
+        <tbody>
+          <tr><td><strong>🎶 Brano: &lt;nome&gt;</strong></td><td>Nome del <strong>progetto corrente</strong> (default <code>Progetto Vuoto</code>). Si aggiorna caricando un preset o rinominando il progetto.</td></tr>
+          <tr><td><strong>📊</strong></td><td>Indicatore/accesso al riepilogo del progetto (stato dei pattern e della timeline).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== MENU 3 PUNTINI ===================== -->
+  <section id="menu">
+    <h2>3. Menu ⋮ (3 puntini)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Voce</th><th>Funzione</th></tr></thead>
+        <tbody>
+          <tr><td><strong>🎛️ Impostazioni Audio Master</strong></td><td>Pannello <strong>globale</strong> del progetto (vedi sezione 8).</td></tr>
+          <tr><td><strong>✨ Nuovo Progetto Vuoto</strong></td><td>Crea un progetto pulito (kit di default, nessun pattern).</td></tr>
+          <tr><td><strong>📥 Importa Progetto/Kit</strong></td><td>Importa un file <code>.zip</code> o <code>.json</code> (kit di suoni, progetto completo, campioni). In versione Free sono consentiti 3 import.</td></tr>
+          <tr><td><strong>📤 Esporta Progetto Json</strong></td><td>Salva l'intera configurazione (pad + pattern + mixer) in un file JSON condivisibile/riapribile.</td></tr>
+          <tr><td><strong>🎵 Esporta Audio (WAV Offline)</strong></td><td>Renderizza il progetto <strong>offline</strong> in un file WAV (mix finale, senza registrare in tempo reale).</td></tr>
+          <tr><td><strong>🎹 Esporta MIDI</strong></td><td>Esporta i pattern come file <strong>MIDI</strong> per DAW esterne.</td></tr>
+          <tr><td><strong>🌐 Demo</strong></td><td>Apre nel <strong>browser esterno</strong> la pagina demo online su GitHub Pages (Composer, Sequencer, ecc.).</td></tr>
+          <tr><td><strong>❓ Guida &amp; Manuale</strong></td><td>Guida rapida integrata nell'app.</td></tr>
+          <tr><td><strong>📜 Crediti &amp; Licenze</strong></td><td>Licenze open source e crediti.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== GRIGLIA ===================== -->
+  <section id="griglia">
+    <h2>4. Griglia Pad</h2>
+    <div class="grid-buttons">
+      <div class="mini"><b>Tocco</b>Suona il campione in tempo reale, con feedback tattile e animazione di “affondo”.</div>
+      <div class="mini gold"><b>Pressione lunga</b>Apre il pannello <strong>Configura Pad</strong> con tutti i parametri del pad.</div>
+      <div class="mini green"><b>♪ Scala</b>Apre il dialogo <strong>Tastiera &amp; Scale Musicali</strong> per quel pad.</div>
+      <div class="mini purple"><b>Numero #N</b>Identifica il pad (1–20): è il riferimento usato anche nel Sequencer.</div>
+    </div>
+    <p class="muted">I 20 pad sono disposti in <strong>4 colonne × 5 righe</strong>. Ogni pad è un tasto 3D lucido con emoji dello strumento e nome.</p>
+  </section>
+
+  <!-- ===================== I 20 PAD ===================== -->
+  <section id="pads">
+    <h2>5. I 20 Pad</h2>
+    <p>Ogni pad è un “canale” indipendente: può contenere <strong>qualsiasi</strong> campione audio (WAV) e ha parametri propri. Nella configurazione di default la griglia è organizzata per famiglie strumentali:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>#</th><th>Nome</th><th>Famiglia</th><th>Ruolo tipico</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>KICK</strong></td><td>Batteria (cassa)</td><td>Battito del piede, fondamentale del groove</td></tr>
+          <tr><td>2</td><td><strong>SNARE</strong></td><td>Batteria (rullante)</td><td>Contro-battito (2° e 4° movimento)</td></tr>
+          <tr><td>3</td><td><strong>CH HAT</strong></td><td>Hi-Hat chiuso</td><td>Ottavi/terzine in levare, dà “motore”</td></tr>
+          <tr><td>4</td><td><strong>OP HAT</strong></td><td>Hi-Hat aperto</td><td>Accento in levare (in choke group con #3)</td></tr>
+          <tr><td>5</td><td><strong>CLAP / RIM</strong></td><td>Percussione</td><td>Rinforza il rullante o crea sincopi</td></tr>
+          <tr><td>6</td><td><strong>TOM HI</strong></td><td>Tom alto</td><td>Fill e passaggi</td></tr>
+          <tr><td>7</td><td><strong>TOM LO</strong></td><td>Tom basso</td><td>Fill di chiusura</td></tr>
+          <tr><td>8</td><td><strong>CYMBALS</strong></td><td>Cymbals / Crash</td><td>Accento di inizio battuta o di sezione</td></tr>
+          <tr><td>9</td><td><strong>BASS 1</strong></td><td>Basso (sub)</td><td>Linea di basso fondamentale</td></tr>
+          <tr><td>10</td><td><strong>BASS 2</strong></td><td>Basso (drive/fuzz)</td><td>Basso distorto, doppia linea</td></tr>
+          <tr><td>11</td><td><strong>KEYS</strong></td><td>Tastiere / Piano</td><td>Accordi e armonia</td></tr>
+          <tr><td>12</td><td><strong>CHORDS</strong></td><td>Accordi / chitarra ritmica</td><td>Sostegno armonico</td></tr>
+          <tr><td>13</td><td><strong>LEAD</strong></td><td>Lead / solo</td><td>Melodia principale</td></tr>
+          <tr><td>14</td><td><strong>PLUCK</strong></td><td>Pluck / arpeggio</td><td>Trama ritmica melodica</td></tr>
+          <tr><td>15</td><td><strong>PAD</strong></td><td>Pad / archi</td><td>Sfondo, sustain lungo</td></tr>
+          <tr><td>16</td><td><strong>FX / VOX</strong></td><td>Effetti / voci</td><td>Riser, impatti, campioni vocali</td></tr>
+          <tr><td>17</td><td><strong>VOX 1</strong></td><td>Voce</td><td>Tema vocale</td></tr>
+          <tr><td>18</td><td><strong>VOX 2</strong></td><td>Voce</td><td>Coro / armonia</td></tr>
+          <tr><td>19</td><td><strong>VOX 3</strong></td><td>Voce</td><td>Variazione</td></tr>
+          <tr><td>20</td><td><strong>VOX 4</strong></td><td>Voce</td><td>Variazione / outro</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <b>Nota:</b> i nomi sono solo etichette — puoi caricare qualsiasi suono in qualsiasi pad (es. un 808 su <code>#1</code>).
+    </div>
+  </section>
+
+  <!-- ===================== PARAMETRI PAD ===================== -->
+  <section id="parametri">
+    <h2>6. Configurazione di un Pad</h2>
+    <p>Si apre con una <strong>pressione lunga</strong> sul pad: pannello <strong>🎵 Configura Pad #N</strong>.</p>
+
+    <h4>Header</h4>
+    <ul>
+      <li><strong>✓ Salva e Chiudi</strong> — salva tutti i parametri e chiude.</li>
+      <li>Mostra il nome del file audio attualmente caricato.</li>
+    </ul>
+
+    <h4>✂️ Waveform Editor (Taglio Campione) <span class="chip pro">PRO</span></h4>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Controllo</th><th>Descrizione</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Waveform</strong></td><td>Grafico del campione con marker <code>🟢 Inizio</code> e <code>🔴 Fine</code> trascinabili per ritagliare la parte suonata.</td></tr>
+          <tr><td><strong>Start Trim / End Trim</strong></td><td>Gli stessi valori in millisecondi tramite slider (minimo 50 ms di campione).</td></tr>
+          <tr><td><strong>🔊 Normalizza Audio (0 dBFS)</strong></td><td>Porta il campione al volume massimo senza clipping.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Contenuto del pad</h4>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Controllo</th><th>Descrizione</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Nome Pad</strong></td><td>Etichetta mostrata sul tasto (es. <code>KICK</code>).</td></tr>
+          <tr><td><strong>📁 Scegli File</strong></td><td>Apre il file picker per caricare un WAV/audio dal telefono.</td></tr>
+          <tr><td><strong>🎙️ Registra</strong> <span class="chip pro">PRO</span></td><td>Registra dal <strong>microfono</strong> (voce, chitarra acustica, percussioni). Diventa <code>🔴 Stop (12s)</code> con timer.</td></tr>
+          <tr><td><strong>🗑️ Disconnetti</strong></td><td>Scollega il campione dal pad (torna vuoto/muto).</td></tr>
+          <tr><td><strong>⏳ Decodifica &amp; Caricamento</strong></td><td>Barra di progresso % durante la decodifica di file grandi.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Modalità Tastiera &amp; Varianti</h4>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Controllo</th><th>Descrizione</th></tr></thead>
+        <tbody>
+          <tr><td><strong>🎹 Modalità Tastiera &amp; Scale Musicali</strong></td><td>Trasforma il pad in uno strumento <strong>intonato</strong>: scegli tonalità/root e scala; il pad suona note diverse (BASS, KEYS, LEAD, CHORDS). È lo stesso dialogo del pulsantino <code>♪ Scala</code>.</td></tr>
+          <tr><td><strong>🎛️ Gestisci Varianti Multi-Sample (N)</strong></td><td>Aggiunge più campioni allo stesso pad (<strong>round-robin / multi-sample</strong>). Per ogni variante: <strong>file</strong>, <strong>root note</strong> (es. <code>C3</code>), <strong>min/max velocity</strong> (campioni diversi in base alla dinamica).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>🎚️ Inviluppo ADSR (Volume Envelope)</h4>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Parametro</th><th>Range</th><th>Effetto</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Attack</strong></td><td>0 – 1000 ms</td><td>Tempo per raggiungere il volume massimo. 0 = attacco istantaneo (percussioni); valori alti = “swell” (pad, archi).</td></tr>
+          <tr><td><strong>Decay</strong></td><td>0 – 2000 ms</td><td>Tempo per scendere dal picco al livello di sustain.</td></tr>
+          <tr><td><strong>Sustain</strong></td><td>0 – 100 %</td><td>Volume mantenuto con il dito premuto. 0% = percussivo; 100% = nota piena.</td></tr>
+          <tr><td><strong>Release</strong></td><td>10 – 5000 ms</td><td>Dissolvenza dopo il rilascio. Valori alti = coda lunga (cymbals, pad).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Mixaggio e intonazione</h4>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Parametro</th><th>Range</th><th>Descrizione</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Volume</strong></td><td>0 – 100 %</td><td>Volume del pad nel mix.</td></tr>
+          <tr><td><strong>Tonalità / Pitch</strong></td><td>−12 … +12 semitoni</td><td>Trasposizione in semitoni (±1 ottava). Serve per accordare un campione o creare variazioni.</td></tr>
+          <tr><td><strong>Pan Stereo</strong></td><td>L 100% … Centro … R 100%</td><td>Posizione nello stereo (es. chitarra L / R, tom hi a sinistra, tom lo a destra).</td></tr>
+          <tr><td><strong>Tempo Pad</strong></td><td>60 – 200 BPM</td><td>Tempo di riferimento del pad: usato per gli effetti temporizzati (delay).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Effetti e filtri</h4>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Parametro</th><th>Range</th><th>Descrizione</th></tr></thead>
+        <tbody>
+          <tr><td><strong>🎛 Effetto Delay</strong> <span class="chip pro">PRO</span></td><td>0 – 500 ms</td><td>Eco ripetuta. 0 = spento. Valori tipici 120–250 ms per lead/voci.</td></tr>
+          <tr><td><strong>🌊 Mandata Riverbero</strong> <span class="chip pro">PRO</span></td><td>0 – 100 %</td><td>Quantità di pad inviata al riverbero globale del progetto.</td></tr>
+          <tr><td><strong>🎚 Filtro Audio (LPF)</strong> <span class="chip pro">PRO</span></td><td>200 – 20000 Hz</td><td><strong>Low-Pass</strong>: taglia le alte frequenze (“chiude” il suono). 20000 Hz = disattivato.</td></tr>
+          <tr><td><strong>✂️ Filtro Taglio Bassi (HPF)</strong></td><td>20 – 2000 Hz</td><td><strong>High-Pass</strong>: elimina i rimbombi bassi. 20 Hz = disattivato.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>⚡ Choke Group (Esclusione Silenziamento)</h4>
+    <p>Opzioni: <code>Off</code>, <code>Grp 1</code>, <code>Grp 2</code>, <code>Grp 3</code>. Quando un pad di un gruppo viene suonato, <strong>spegne automaticamente gli altri pad dello stesso gruppo</strong>.<br>
+    <span class="muted">Uso classico: <code>CH HAT</code> (#3) e <code>OP HAT</code> (#4) nello stesso gruppo → l'hi-hat chiuso taglia quello aperto, come una batteria reale.</span></p>
+
+    <h4>Colore Pad <span class="chip pro">PRO</span></h4>
+    <p>Palette di 10 colori (<code>#FF5252, #FF4081, #E040FB, #7C4DFF, #536DFE, #448AFF, #00E676, #FFD700, #FF9800, #795548</code>) per organizzare visivamente la griglia (es. rosso = batteria, blu = bassi, viola = melodici, giallo = effetti).</p>
+  </section>
+
+  <!-- ===================== AUDIO MASTER ===================== -->
+  <section id="master">
+    <h2>7. Impostazioni Audio Master (⋮)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Parametro</th><th>Descrizione</th></tr></thead>
+        <tbody>
+          <tr><td><strong>🎵 Tempo Globale</strong></td><td>BPM del progetto, con pulsanti <code>-1</code> / <code>+1</code>.</td></tr>
+          <tr><td><strong>📣 Volume Master</strong></td><td>Volume generale del mix (%).</td></tr>
+          <tr><td><strong>🎛 Compressore Soglia</strong></td><td>Soglia in dB oltre la quale il compressore interviene.</td></tr>
+          <tr><td><strong>🎚 Compressore Rapporto</strong></td><td>Rapporto di compressione (es. 2.5:1).</td></tr>
+          <tr><td><strong>🎷 Swing / Groove</strong></td><td>Percentuale di swing: sposta le note in levare per un feel più “umano”.</td></tr>
+          <tr><td><strong>🎲 Humanizer</strong></td><td>Micro-variazione di timing (0–10%) per evitare il ritmo meccanico.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== COME COMPORRE ===================== -->
+  <section id="comporre">
+    <h2>8. Esempio pratico: come comporre</h2>
+
+    <h3>🎬 Beat rock in 4 passi</h3>
+    <ol class="steps">
+      <li><strong>Parti da un kit</strong><br><code>🎸 Preset ▾</code> → <code>01 Rock / Hard Rock Kit</code>: i 20 pad vengono riempiti e rinominati.</li>
+      <li><strong>Accorda i suoni melodici</strong><br>Long-press su <code>BASS 1</code> (#9) → <code>🎹 Modalità Tastiera &amp; Scale</code>: scegli la tonalità (es. <strong>E minore</strong>) e la scala. Ripeti per <code>KEYS</code> (#11), <code>CHORDS</code> (#12), <code>LEAD</code> (#13).<br><span class="muted">Ora questi pad suonano in tonalità: qualunque tasto premuto resta intonato.</span></li>
+      <li><strong>Ottimizza i singoli suoni</strong> (long-press sul pad) — vedi tabella sotto.</li>
+      <li><strong>Registra quello che suoni</strong><br>Premi <code>◉ REC</code>, suona la sequenza (mano sinistra kick+snare, mano destra hi-hat e riff con <code>LEAD</code>), premi <code>■ STOP</code>.<br>Poi <code>⋮ → 🎵 Esporta Audio (WAV Offline)</code> oppure <code>📤 Esporta Progetto Json</code>.</li>
+    </ol>
+
+    <h3>⚙️ Impostazioni consigliate per il kit rock</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Pad</th><th>Impostazioni consigliate</th></tr></thead>
+        <tbody>
+          <tr><td><strong>KICK #1</strong></td><td>Volume 100%, Attack 0, Release 60 ms, HPF 30 Hz</td></tr>
+          <tr><td><strong>SNARE #2</strong></td><td>Volume 90%, Release 120 ms, Reverb 15%, HPF 100 Hz</td></tr>
+          <tr><td><strong>CH HAT #3</strong></td><td>Choke Group <code>Grp 1</code>, Release 40 ms, Pan L 20%</td></tr>
+          <tr><td><strong>OP HAT #4</strong></td><td>Choke Group <code>Grp 1</code>, Release 250 ms, Pan R 20%</td></tr>
+          <tr><td><strong>TOM HI #6</strong></td><td>Pan L 40%</td></tr>
+          <tr><td><strong>TOM LO #7</strong></td><td>Pan R 40%, Pitch −2 semitoni</td></tr>
+          <tr><td><strong>CYMBALS #8</strong></td><td>Release 800 ms, Reverb 25%</td></tr>
+          <tr><td><strong>BASS 1 #9</strong></td><td>Attack 0, Release 80 ms, LPF 4000 Hz</td></tr>
+          <tr><td><strong>LEAD #13</strong></td><td>Delay 180 ms, Reverb 20%</td></tr>
+          <tr><td><strong>PAD #15</strong></td><td>Attack 300 ms, Release 2000 ms, Reverb 35%</td></tr>
+          <tr><td><strong>VOX #17–20</strong></td><td>HPF 150 Hz, Reverb 20%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>🧩 Consigli di composizione</h3>
+    <ul>
+      <li><strong>Griglia 4×5 = 4 famiglie × 5 suoni</strong>: 1–8 percussioni, 9–12 bassi/armoniche, 13–16 lead/trame, 17–20 voci.</li>
+      <li><strong>Groove</strong>: <code>KICK</code> su 1 e 3, <code>SNARE</code> su 2 e 4, <code>CH HAT</code> sugli ottavi, <code>OP HAT</code> in levare. Aggiungi <code>CLAP</code> per il rinforzo.</li>
+      <li><strong>Swing</strong>: <code>⋮ → Impostazioni Audio Master → Swing 15–25%</code>; <strong>Humanizer 3–5%</strong> per un ritmo meno meccanico.</li>
+      <li><strong>Spazio stereo</strong>: <code>Pan</code> sui tom e chitarre, <code>Reverb</code> sugli strumenti di coda (pad, cymbals, voci), evitando di “sporcare” kick e basso.</li>
+      <li><strong>Filtri</strong>: <code>HPF</code> su tutto ciò che non è basso (voci, chitarre), <code>LPF</code> per far emergere il pad dietro al lead.</li>
+      <li><strong>Ritmo automatico</strong>: passa a <code>♪ Sequencer</code> e programma gli stessi 20 pad sulla griglia degli step.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== DEMO ===================== -->
+  <section id="demo">
+    <h2>9. Demo online</h2>
+    <p>Nell'app: <code>⋮ → 🌐 Demo</code> apre nel browser la pagina GitHub Pages con le demo interattive (Composer, Sequencer, ecc.).<br>
+    Dal sito puoi anche tornare all'<strong>indice delle demo</strong> per provare le altre schermate.</p>
+    <div class="callout">
+      <b>Suggerimento:</b> questa pagina è pensata per essere pubblicata in <code>Demo/manuale/index.html</code> del repository GitHub Pages, così da essere raggiungibile da qualsiasi dispositivo.
+    </div>
+  </section>
+
+  <footer>
+    <p>MusicOpenPad — Documentazione ufficiale · <a href="../">⬅ Torna all'indice Demo</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
