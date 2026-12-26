@@ -1,38 +1,607 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Demo Composer - 20 Suoni</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>MusicOpenPad - Demo Composer</title>
     <style>
-        body { background: #12131C; color: #FFF; font-family: sans-serif; padding: 20px; text-align: center; }
-        h1 { color: #00E5FF; margin-bottom: 20px; }
-        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 600px; margin: 0 auto; }
-        .pad-btn { background: #1E202E; border: 1px solid #00E676; color: #FFF; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-        .back-link { display: inline-block; margin-top: 25px; color: #FFD700; text-decoration: none; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: #111318; color: #fff; height: 100dvh; overflow: hidden; user-select: none; }
+
+        main {
+            max-width: 430px;
+            height: calc(100% - 46px);
+            margin: auto;
+            padding: 6px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .row { display: flex; gap: 7px; justify-content: flex-end; width: calc(var(--p)*4 + 21px); }
+        .pill { border: 2px solid #a8842e; background: #2a2214; color: #f8d878; border-radius: 20px; padding: 3px 12px; font-weight: 700; font-size: 12px; }
+
+        .bar { display: flex; gap: 6px; border: 2px solid #2a2e3a; border-radius: 13px; padding: 3px; width: calc(var(--p)*4 + 21px); }
+        .bar div { flex: 1; text-align: center; background: #222530; border-radius: 12px; padding: 6px 0; font-size: 12px; font-weight: 700; color: #cdd; }
+
+        #grid {
+            display: grid;
+            grid-template-columns: repeat(4, var(--p));
+            gap: 5px;
+            width: calc(var(--p)*4 + 21px);
+        }
+
+        .cell { display: flex; flex-direction: column; gap: 3px; min-height: 0; }
+        .pad {
+            width: var(--p);
+            height: var(--p);
+            position: relative;
+            border: 0;
+            border-bottom: 4px solid var(--c);
+            border-radius: 11px;
+            background: color-mix(in srgb, var(--c) 45%, #14161c);
+            color: #fff;
+            font-weight: 700;
+            font-size: 10px;
+            touch-action: manipulation;
+            cursor: pointer;
+        }
+        .pad i { display: block; font-style: normal; font-size: calc(var(--p)*.3); line-height: 1.2; }
+        .pad small { position: absolute; top: 3px; right: 6px; opacity: .7; }
+
+        .scala {
+            height: 17px;
+            border: 1.5px solid #1f9d5c;
+            background: #12231b;
+            color: #00e676;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 10px;
+            line-height: 14px;
+            padding: 0;
+            cursor: pointer;
+        }
+        .on { background: var(--c)!important; box-shadow: 0 0 16px var(--c); transform: scale(.94); }
+        .scala.on { --c: #00a857; color: #fff; }
+
+        #song { border: 2px solid #2a2e3a; border-radius: 12px; padding: 4px; text-align: center; color: #f8d878; font-weight: 700; font-size: 12px; width: calc(var(--p)*4 + 21px); }
+
+        #kb { position: fixed; inset: 0; background: #000a; display: none; align-items: center; justify-content: center; padding: 14px; z-index: 5; }
+        #kb.open { display: flex; }
+        #box { background: #1e2030; border-radius: 24px; padding: 14px; width: 100%; max-width: 400px; }
+        #head { display: flex; justify-content: space-between; align-items: center; font-size: 19px; font-weight: 700; margin-bottom: 12px; }
+
+        button { color: #fff; font-weight: 700; }
+        #close { background: none; border: 0; color: #aaa; font-size: 17px; padding: 6px; cursor: pointer; }
+        #tones { display: flex; gap: 4px; margin-bottom: 12px; }
+        #tones button { flex: 1; border: 0; border-radius: 8px; background: #34364a; padding: 10px 0; font-size: 12px; cursor: pointer; }
+        #tones button.sel { background: #00e676; color: #000; }
+
+        #keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        #keys button { aspect-ratio: 1; border: 2px solid #d94a4a; border-radius: 14px; background: #8e3a40; font-size: 15px; cursor: pointer; }
+        #keys button.sel { background: #f4514f; border: 4px solid #00e676; }
+
+        #tip { position: fixed; left: 6%; right: 6%; bottom: 52px; background: #2a2d3a; border: 2px solid #f8d878; color: #f8d878; border-radius: 14px; padding: 10px; text-align: center; font-weight: 700; display: none; z-index: 3; }
+        .hand { position: fixed; left: 0; top: 0; width: 36px; height: 44px; pointer-events: none; z-index: 4; display: none; filter: drop-shadow(2px 4px 3px #000a); }
+
+        #start { position: fixed; inset: 0; background: #000b; display: flex; align-items: center; justify-content: center; z-index: 10; }
+        #start button { background: #f8d878; color: #222; border: 0; border-radius: 30px; padding: 16px 30px; font-size: 18px; cursor: pointer; font-weight: 800; }
+
+        #menu { position: fixed; top: 48px; right: max(8px, calc(50% - 207px)); background: #1e2030; border-radius: 6px; display: none; z-index: 6; font-size: 15px; box-shadow: 0 8px 30px #000; }
+        #menu div { padding: 16px; cursor: pointer; }
+        #load { color: #ffd60a; font-weight: 700; }
+        #menu.open { display: block; }
+
+        #pop { position: fixed; inset: 0; background: #000a; display: none; align-items: center; justify-content: center; z-index: 6; }
+        #pop.open { display: flex; }
+        #pop > div { background: #1e2030; border-radius: 22px; padding: 22px; text-align: center; width: 250px; }
+        #pop b { display: block; font-size: 26px; margin: 12px 0 18px; }
+        #ok { background: #00e676; color: #000; border: 0; border-radius: 12px; padding: 12px 30px; font-size: 16px; cursor: pointer; }
+
+        #rec.live { background: #c62828; color: #fff; }
+        .hl { outline: 3px solid #ffd60a; outline-offset: -1px; }
+
+        #ctl { position: fixed; left: 0; right: 0; bottom: 0; height: 46px; display: flex; align-items: center; gap: 6px; padding: 0 8px; background: #1b1d26; z-index: 7; }
+        #ctl button { background: #2b2f3d; border: 0; border-radius: 10px; height: 36px; min-width: 42px; font-size: 13px; cursor: pointer; }
+        #seek { flex: 1; min-width: 0; accent-color: #f8d878; height: 36px; }
+        #clock { font-size: 12px; font-weight: 700; width: 36px; text-align: center; }
     </style>
 </head>
 <body>
 
-    <h1>🎹 Demo Composer (20 Suoni)</h1>
-
-    <div class="grid">
-        <!-- Esempio dei pad che riproducono i file WAV locali della cartella composer/ -->
-        <button class="pad-btn" onclick="new Audio('1.wav').play()">#1 Kick</button>
-        <button class="pad-btn" onclick="new Audio('2.wav').play()">#2 Snare</button>
-        <button class="pad-btn" onclick="new Audio('3.wav').play()">#3 HiHat</button>
-        <button class="pad-btn" onclick="new Audio('4.wav').play()">#4 Crash</button>
-        <button class="pad-btn" onclick="new Audio('5.wav').play()">#5 Crash</button>
-        <button class="pad-btn" onclick="new Audio('6.wav').play()">#6 Crash</button>
-        <button class="pad-btn" onclick="new Audio('7.wav').play()">#7 Crash</button>
-        <button class="pad-btn" onclick="new Audio('8.wav').play()">#8 Crash</button>
-        <button class="pad-btn" onclick="new Audio('9.wav').play()">#9 Crash</button>
-        <button class="pad-btn" onclick="new Audio('10.wav').play()">#10 Crash</button>
-        <!-- ... fino al suon020.wav -->
+<main>
+    <div class="row">
+        <div class="pill">PRO ACTIVE</div>
+        <div class="pill" id="preset">🎸 Preset ▾</div>
     </div>
+    <div class="bar">
+        <div>♪ Sequencer</div>
+        <div id="rec">◉ REC</div>
+        <div>■ STOP</div>
+    </div>
+    <div id="grid"></div>
+    <div id="song">🎶 Brano: Demo Rock</div>
+</main>
 
-    <br>
-    <a href="../" class="back-link">⬅ Torna all'Indice Demo</a>
+<div id="menu">
+    <div id="load">🎸 Load Rocks Instruments</div>
+    <div>🎸 01 Rock / Hard Rock Kit</div>
+    <div>☕ 02 Lo-Fi Chill &amp; Hip-Hop Kit</div>
+    <div>🕺 03 Funk &amp; Disco Groove Kit</div>
+    <div>🎷 04 Jazz &amp; Swing Acoustic Kit</div>
+    <div>⚡ 05 Heavy Metal &amp; Shred Kit</div>
+</div>
 
+<div id="pop">
+    <div>
+        <p>💾 Registrazione salvata</p>
+        <b>demo.wav</b>
+        <button id="ok">Chiudi</button>
+    </div>
+</div>
+
+<div id="kb">
+    <div id="box">
+        <div id="head">
+            <span>🎵 Tastiera: GUITAR C</span>
+            <button id="close">Chiudi</button>
+        </div>
+        <div id="tones"></div>
+        <div id="keys"></div>
+    </div>
+</div>
+
+<div id="tip"></div>
+
+<svg id="hand" class="hand" viewBox="0 0 36 44">
+    <path d="M10 4a4 4 0 0 1 8 0v15q3-3 6 0q3-2 6 1q4-1 4 4v7q0 6-5 9H14q-3-2-6-7L2 25q0-5 5-3l3 4z" fill="#f4be96" stroke="#5f341e" stroke-width="1.6" stroke-linejoin="round"/>
+    <rect x="11.8" y="2.5" width="4.4" height="7" rx="2.2" fill="#ffded6"/>
+    <path d="M18 19v7M24 19v7M30 21v6" stroke="#965c3e" stroke-width="1.2" fill="none"/>
+    <rect x="13" y="38" width="17" height="6" rx="2" fill="#2a5ac8"/>
+</svg>
+
+<div id="ctl">
+    <button id="back" aria-label="Indietro 5 secondi">⏪5</button>
+    <button id="toggle" aria-label="Avvia o pausa">▶</button>
+    <button id="fwd" aria-label="Avanti 5 secondi">5⏩</button>
+    <input id="seek" type="range" min="0" step="0.1" value="0" aria-label="Posizione">
+    <span id="clock">0:00</span>
+    <button id="full" aria-label="Schermo intero">⛶</button>
+</div>
+
+<div id="start">
+    <button>▶ Avvia demo composer</button>
+</div>
+
+<script>
+const names = ['KICK','SNARE','CH HAT','OP HAT','CLAP / RIM','TOM HI','TOM LO','CYMBALS','BASS 1','BASS 2','KEYS','CHORDS','LEAD','PLUCK','PAD','FX / VOX','VOX 1','VOX 2','VOX 3','VOX 4'];
+const icons = ['🥁','🥁','📀','📀','👏','🥁','🥁','💥','🎸','🎸','🎹','🎸','⚡','🪕','🎻','🎙️','🎙️','🎙️','🎙️','🎙️'];
+const colors = 'e55 e55 4a4 4a4 e90 e90 e90 4a4 28e 28e 92a 92a 0ac 0ac 45a db0 d37 d37 b3d b3d'.split(' ');
+
+const rockNames = [...names.slice(0,8),'GUITAR R','BASS','ORGAN','GUITAR L','LEAD GUITAR','GUITAR C','ORGAN SOLO','LEAD 2','VOX VERSE','VOX CHORUS','VOX BRIDGE','VOX OUTRO'];
+const rockIcons = [...icons.slice(0,8),'🎸','🎸','🎹','🎸','⚡','🪕','⚡','⚡','🎙️','🎙️','🎙️','🎙️'];
+const rockColors = [...colors.slice(0,8),'92a','28e','92a','92a','0ac','2ab','92a','db0','dc5','db0','e80','e60'];
+
+function kit(n, ic, cl, song) {
+  pads.forEach((b, i) => {
+    b.innerHTML = `<small>#${i+1}</small><i>${ic[i]}</i>${n[i]}`;
+    b.style.setProperty('--c', '#' + cl[i]);
+  });
+  $('song').textContent = '🎶 Brano: ' + song;
+}
+
+const NN = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const $ = id => document.getElementById(id);
+const el = (tag, cls, html, parent) => {
+  const e = document.createElement(tag);
+  e.className = cls;
+  e.innerHTML = html;
+  parent.append(e);
+  return e;
+};
+
+let ctx, out, noiseBuf, shift = 0;
+const pads = [], scales = [], keys = [], tones = [];
+
+names.forEach((n, i) => {
+  const c = el('div', 'cell', '', $('grid'));
+  const b = el('button', 'pad', `<small>#${i+1}</small><i>${icons[i]}</i>${n}`, c);
+  const s = el('button', 'scala', '♪ Scala', c);
+  b.style.setProperty('--c', '#' + colors[i]);
+  b.onpointerdown = () => { init(); sound(i+1, ctx.currentTime); flash(b); };
+  pads.push(b);
+  scales.push(s);
+});
+
+NN.slice(0, 9).forEach((n, i) => tones.push(el('button', i ? '' : 'sel', n, $('tones'))));
+for (let i = 0; i < 16; i++) {
+  keys.push(el('button', '', NN[(4 + i) % 12] + (i < 8 ? 1 : 2), $('keys')));
+}
+
+function init() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    out = ctx.createDynamicsCompressor();
+    out.connect(ctx.destination);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+
+    // Caricamento asincrono di tutti i 20 campioni audio WAV
+    loadAllWavSamples();
+  }
+  ctx.resume();
+}
+
+// -------------------------------------------------------------
+// SISTEMA DI CARICAMENTO AUDIO WAV (Flessibile & Robusto)
+// -------------------------------------------------------------
+// Cerca i 20 file audio WAV nelle posizioni più comuni:
+// 1. "01.wav", "02.wav", ... "20.wav" (nella stessa cartella)
+// 2. "suoni/01.wav", "suoni/02.wav", ... (cartella suoni)
+// 3. "audio/01.wav", "audio/02.wav", ... (cartella audio)
+// 4. "sound01.wav", "sound02.wav", ... (prefisso sound)
+// -------------------------------------------------------------
+const raw = [], samples = [];
+
+async function fetchAudioFile(padIndex) {
+  const num2Digits = String(padIndex + 1).padStart(2, '0'); // "01", "02", ... "20"
+  const num1Digit = String(padIndex + 1);                     // "1", "2", ... "20"
+
+  // Lista di tutti i possibili percorsi da tentare per ogni pad
+  const candidatePaths = [
+    `${num2Digits}.wav`,
+    `suoni/${num2Digits}.wav`,
+    `audio/${num2Digits}.wav`,
+    `sound${num2Digits}.wav`,
+    `suoni/sound${num2Digits}.wav`,
+    `audio/sound${num2Digits}.wav`,
+    `pad${num2Digits}.wav`,
+    `${num1Digit}.wav`,
+    `suoni/${num1Digit}.wav`,
+    `audio/${num1Digit}.wav`,
+    `${num2Digits}.mp3`,
+    `suoni/${num2Digits}.mp3`,
+    `audio/${num2Digits}.mp3`
+  ];
+
+  for (const path of candidatePaths) {
+    try {
+      const res = await fetch(path);
+      if (res.ok) {
+        const buffer = await res.arrayBuffer();
+        if (buffer && buffer.byteLength > 0) {
+          raw[padIndex] = buffer;
+          decodeSample(padIndex);
+          console.log(`[AudioLoaded] Pad #${padIndex+1} caricato con successo da: ${path}`);
+          return;
+        }
+      }
+    } catch (e) {
+      // continua al prossimo percorso candidato
+    }
+  }
+  console.warn(`[AudioFallback] Nessun file WAV trovato per Pad #${padIndex+1}. Verrà usato il sintetizzatore WebAudio integrato.`);
+}
+
+function loadAllWavSamples() {
+  names.forEach((_, i) => fetchAudioFile(i));
+}
+
+function decodeSample(i) {
+  if (ctx && raw[i]) {
+    const data = raw[i];
+    raw[i] = null;
+    ctx.decodeAudioData(data)
+      .then(b => { samples[i] = b; })
+      .catch(() => console.warn('File WAV non decodificabile per il pad #' + (i + 1)));
+  }
+}
+
+// -------------------------------------------------------------
+// RIPRODUZIONE SUONO (WAV con Fallback Sintetico)
+// -------------------------------------------------------------
+let drive;
+const live = new Set();
+let mute = false;
+
+function voice(src, t, dur, vol, type, freq, dist) {
+  if (mute) return;
+  live.add(src);
+  src.onended = () => live.delete(src);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  let last = src;
+  if (type) {
+    const f = ctx.createBiquadFilter();
+    f.type = type;
+    f.frequency.value = freq;
+    src.connect(f);
+    last = f;
+  }
+  if (dist) {
+    if (!drive) {
+      drive = new Float32Array(1024);
+      for (let i = 0; i < 1024; i++) drive[i] = Math.tanh((i / 511.5 - 1) * 6);
+    }
+    const w = ctx.createWaveShaper();
+    w.curve = drive;
+    last.connect(w);
+    last = w;
+  }
+  last.connect(g);
+  g.connect(out);
+  src.start(t);
+  src.stop(t + dur);
+}
+
+function osc(w, f, t, dur, vol, type, freq, end, dist) {
+  const o = ctx.createOscillator();
+  o.type = w;
+  o.frequency.setValueAtTime(f, t);
+  if (end) o.frequency.exponentialRampToValueAtTime(end, t + dur);
+  voice(o, t, dur, vol, type, freq, dist);
+}
+
+function noise(t, dur, vol, type, freq) {
+  const s = ctx.createBufferSource();
+  s.buffer = noiseBuf;
+  voice(s, t, dur, vol, type, freq);
+}
+
+const hz = m => 440 * 2 ** ((m - 69) / 12);
+
+function sound(p, t, note) {
+  if (mute) return;
+
+  // Se il file WAV reale è stato caricato, riproducilo
+  if (samples[p - 1]) {
+    const s = ctx.createBufferSource();
+    s.buffer = samples[p - 1];
+    if (note !== undefined) s.playbackRate.value = 2 ** ((note - 40) / 12);
+    s.connect(out);
+    s.start(t);
+    live.add(s);
+    s.onended = () => live.delete(s);
+    return;
+  }
+
+  // Fallback sintetico se il file WAV non è disponibile
+  const root = {13:64, 14:52}[p] ?? 40;
+  const r = hz(note ?? root + (p == 14 ? shift : 0));
+
+  if (p == 1) osc('sine', 150, t, .4, 1, null, 0, 45);
+  else if (p == 2) { noise(t, .25, .6, 'highpass', 1500); osc('triangle', 190, t, .18, .5); }
+  else if (p == 3) noise(t, .08, .35, 'highpass', 7000);
+  else if (p == 4) noise(t, .35, .3, 'highpass', 6000);
+  else if (p == 5) noise(t, .18, .6, 'bandpass', 1500);
+  else if (p == 6 || p == 7) osc('sine', p == 6 ? 190 : 120, t, .4, .8, null, 0, p == 6 ? 120 : 75);
+  else if (p == 8) noise(t, 1.6, .3, 'highpass', 5000);
+  else if (p == 9) [2,3].forEach(k => osc('sawtooth', r*k, t, .22, .16, 'lowpass', 1800, null, true));
+  else if (p == 10) osc('sawtooth', r, t, .3, .5, 'lowpass', 600);
+  else if (p == 11) [2,3,4].forEach(k => osc('triangle', r*2*k, t, .8, .12));
+  else if (p == 12) [1,1.5,2].forEach(k => osc('sawtooth', r*2*k, t, .9, .09, 'lowpass', 2800, null, true));
+  else if (p == 13) osc('square', r, t, .45, .1, 'lowpass', 3000, null, true);
+  else if (p == 14) osc('sawtooth', r*2, t, .6, .3, 'lowpass', 2200);
+  else if (p == 15) [4,6,8].forEach(k => osc('sine', r*k/2, t, 1.8, .14));
+  else osc('sawtooth', r*4, t, .5, .15, 'bandpass', 900, r*2);
+}
+
+function flash(e) {
+  e.classList.add('on');
+  clearTimeout(e.off);
+  e.off = setTimeout(() => e.classList.remove('on'), 150);
+}
+
+// -------------------------------------------------------------
+// EVENTI SEQUENZA & ANIMAZIONE DEMO
+// -------------------------------------------------------------
+const events = [];
+const BAR = b => 6 + b * 2;
+const add = (t, target, action, h) => events.push([t, target, action, h]);
+const hit = (t, p, h) => add(t, pads[p - 1], at => { sound(p, at); flash(pads[p - 1]); }, h);
+
+function bars(from, n, L, R) {
+  for (let b = from; b < from + n; b++) {
+    const l = L.split(' '), r = R[(b - from) % R.length].split(' ');
+    for (let s = 0; s < 8; s++) {
+      if (+l[s]) hit(BAR(b) + s * .25, +l[s], 0);
+      if (+r[s]) hit(BAR(b) + s * .25, +r[s], 1);
+    }
+  }
+}
+
+const beat = '1 . 2 . 1 1 2 .';
+bars(0, 4, '1 . 2 . 1 . 2 .', ['3 3 3 3 3 3 3 3']);
+bars(4, 7, beat, ['9 9 9 9 3 3 3 3', '10 10 10 10 3 3 3 3']);
+bars(11, 1, '1 . 2 . 6 6 7 7', ['9 9 9 9 . . . .']);
+bars(12, 6, '1 . 2 1 1 . 2 .', ['8 4 12 4 12 4 4 4', '12 4 4 4 12 4 13 4']);
+
+const tip = s => { $('tip').textContent = s; $('tip').style.display = s ? 'block' : 'none'; };
+const T = BAR(18);
+
+add(T + .5, scales[13], () => { flash(scales[13]); tip('Tocca "Scala" sotto il pad'); }, 1);
+add(T + 2, null, () => { $('kb').classList.add('open'); tip('Scegli la tonalità'); });
+add(T + 3.5, tones[2], () => {
+  shift = 2;
+  tones.forEach((b, i) => b.className = i == 2 ? 'sel' : '');
+  keys.forEach((k, i) => k.textContent = NN[(6 + i) % 12] + (i < 6 ? 1 : 2));
+}, 1);
+add(T + 5.5, keys[10], at => { keys[10].className = 'sel'; sound(14, at, 54); tip('Il tasto scelto resta illuminato'); }, 1);
+add(T + 7.5, $('close'), () => tip('Premi "Chiudi" per uscire'), 1);
+add(T + 8.5, null, () => { $('kb').classList.remove('open'); tip(''); });
+
+bars(23, 5, beat, ['14 14 9 9 14 14 10 10', '8 4 12 4 12 4 13 4']);
+bars(28, 1, '6 6 6 6 7 7 7 7', ['. . . . . . . .']);
+hit(BAR(29), 1, 0); hit(BAR(29), 8, 1);
+
+const press = (t, el, fn) => add(t, el, () => { flash(el); fn(); }, 1);
+press(1.2, $('preset'), () => { $('menu').classList.add('open'); tip('Apri il menu Preset'); });
+add(2.4, $('load'), () => tip('Scegli "Load Rocks Instruments"'), 1);
+press(4.6, $('load'), () => { $('menu').classList.remove('open'); kit(rockNames, rockIcons, rockColors, 'Rock preset'); tip('Strumenti rock caricati'); });
+press(5.6, $('rec'), () => { recFrom = 5.6; tip(''); });
+press(BAR(30) - .5, $('rec'), () => { recFrom = null; $('rec').classList.remove('live'); $('rec').textContent = '◉ REC'; $('pop').classList.add('open'); });
+press(BAR(30) + 3, $('ok'), () => $('pop').classList.remove('open'));
+
+events.sort((a, b) => a[0] - b[0]);
+let recFrom = null;
+let raf, t0, snd = 0, running = false;
+
+const hands = [$('hand'), $('hand').cloneNode(true)];
+hands[1].removeAttribute('id');
+document.body.append(hands[1]);
+
+const taps = [0, 1].map(h => events.filter(e => e[1] && e[3] === h));
+
+const centre = e => {
+  const box = e.closest('#menu,#pop,#kb'), hidden = box && !box.classList.contains('open');
+  if (hidden) box.classList.add('open');
+  const r = e.getBoundingClientRect();
+  if (hidden) box.classList.remove('open');
+  if (e.id == 'preset' || e.id == 'load') return [r.right - 14, r.bottom - (e.id == 'load' ? 14 : 6)];
+  if (e.id == 'rec' || e.id == 'close' || e.id == 'ok' || e.classList.contains('scala')) return [r.right - 12, r.bottom - 4];
+  return [r.left + r.width / 2, r.top + r.height * (e.classList.contains('pad') ? .62 : .6)];
+};
+
+function placeMenu() {
+  const r = $('preset').getBoundingClientRect();
+  $('menu').style.top = r.bottom + 4 + 'px';
+  $('menu').style.right = innerWidth - r.right + 'px';
+}
+
+function mark(now) {
+  events.forEach(e => { const t = e[1]; if (t && ['preset','load','rec','ok','close'].includes(t.id)) t.classList.remove('hl'); });
+  events.forEach(e => { const t = e[1]; if (t && ['preset','load','rec','ok','close'].includes(t.id) && now >= e[0] && now < e[0] + (t.id == 'load' ? 2.6 : 1)) t.classList.add('hl'); });
+}
+
+const END = BAR(30) + 4.5;
+let pos = 0;
+
+function fit() {
+  const w = (Math.min(innerWidth, 430) - 37) / 4;
+  const hh = (innerHeight - 46 - 12 - 26 - 38 - 28 - 15 - 5 * 20 - 22) / 5;
+  document.documentElement.style.setProperty('--p', Math.floor(Math.min(w, hh)) + 'px');
+}
+
+function fire(e) {
+  if (e[1] && e[1].classList.contains('pad')) {
+    sound(pads.indexOf(e[1]) + 1, mute ? 0 : t0 + e[0]);
+    if (!mute) setTimeout(() => { if (running) flash(e[1]); }, 50);
+  } else {
+    e[2](mute ? 0 : t0 + e[0]);
+  }
+}
+
+function draw(now) {
+  placeMenu();
+  mark(now);
+  taps.forEach((list, n) => {
+    let j = list.findIndex(e => e[0] > now);
+    if (j < 0) j = list.length;
+    const prev = list[j - 1], nxt = list[j];
+    let [x, y] = prev ? centre(prev[1]) : [innerWidth * (n ? .75 : .25), innerHeight * .8], lift = 0;
+    if (nxt) {
+      const start = Math.max(prev ? prev[0] : 0, nxt[0] - (['preset','load'].includes(nxt[1].id) ? .8 : .4)), to = centre(nxt[1]);
+      let u = Math.min(1, Math.max(0, (now - start) / (nxt[0] - start)));
+      lift = Math.sin(Math.PI * u) * 10;
+      u = u * u * (3 - 2 * u);
+      x += (to[0] - x) * u;
+      y += (to[1] - y) * u;
+    }
+    hands[n].style.transform = `translate(${x - 11}px,${y - 3 - lift}px)${n ? '' : ' scaleX(-1)'}`;
+    hands[n].style.transformOrigin = '11px 3px';
+  });
+  hands[0].style.opacity = now < BAR(0) - .4 || now > BAR(29) + .4 || (now >= BAR(18) && now < BAR(23) - .4) ? 0 : 1;
+  if (recFrom !== null && now >= recFrom) {
+    const s = Math.floor(now - recFrom);
+    $('rec').classList.add('live');
+    $('rec').textContent = `● ${String(s / 60 | 0).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  }
+  $('seek').value = now;
+  $('clock').textContent = `${now / 60 | 0}:${String(Math.floor(now % 60)).padStart(2, '0')}`;
+}
+
+function frame() {
+  pos = Math.min(END, ctx.currentTime - t0);
+  while (snd < events.length && events[snd][0] <= pos + .05) fire(events[snd++]);
+  draw(pos);
+  if (pos < END) raf = requestAnimationFrame(frame);
+  else pause();
+}
+
+function rebuild(x) {
+  shift = 0;
+  recFrom = null;
+  kit(names, icons, colors, 'Demo Rock');
+  $('rec').classList.remove('live');
+  $('rec').textContent = '◉ REC';
+  ['menu','pop','kb'].forEach(i => $(i).classList.remove('open'));
+  tip('');
+  keys.forEach((k, i) => { k.className = ''; k.textContent = NN[(4 + i) % 12] + (i < 8 ? 1 : 2); });
+  tones.forEach((b, i) => b.className = i ? '' : 'sel');
+  mute = true;
+  snd = 0;
+  while (snd < events.length && events[snd][0] < x) fire(events[snd++]);
+  mute = false;
+  document.querySelectorAll('.on').forEach(e => e.classList.remove('on'));
+}
+
+function pause() {
+  cancelAnimationFrame(raf);
+  running = false;
+  $('toggle').textContent = '▶';
+  live.forEach(s => { try { s.stop(); } catch (e) {} });
+  live.clear();
+}
+
+function play() {
+  init();
+  if (pos >= END) seek(0);
+  $('start').style.display = 'none';
+  hands.forEach(e => e.style.display = 'block');
+  running = true;
+  $('toggle').textContent = '❚❚';
+  t0 = ctx.currentTime - pos;
+  frame();
+}
+
+function seek(x) {
+  const was = running;
+  pause();
+  pos = Math.min(END, Math.max(0, x));
+  $('start').style.display = 'none';
+  hands.forEach(e => e.style.display = 'block');
+  rebuild(pos);
+  draw(pos);
+  if (was && pos < END) play();
+}
+
+$('toggle').onclick = () => running ? pause() : play();
+$('back').onclick = () => seek(pos - 5);
+$('fwd').onclick = () => seek(pos + 5);
+$('seek').max = END;
+$('seek').oninput = e => seek(+e.target.value);
+
+const root = document.documentElement;
+const goFull = () => document.fullscreenEnabled && !document.fullscreenElement ? root.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}) : Promise.resolve();
+if (!document.fullscreenEnabled) $('full').style.display = 'none';
+$('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : goFull();
+
+$('start').onclick = async () => {
+  init();
+  $('start').style.display = 'none';
+  await goFull();
+  await new Promise(r => setTimeout(r, 900));
+  fit();
+  if (!running) play();
+};
+
+addEventListener('resize', () => { fit(); if (ctx) draw(pos); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && running) pause(); });
+fit();
+</script>
 </body>
 </html>
