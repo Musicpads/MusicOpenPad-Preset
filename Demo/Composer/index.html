@@ -1,1 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Composer - 20 Suoni</title>
+    <style>
+        body { background: #12131C; color: #FFF; font-family: sans-serif; padding: 20px; text-align: center; }
+        h1 { color: #00E5FF; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 600px; margin: 0 auto; }
+        .pad-btn { background: #1E202E; border: 1px solid #00E676; color: #FFF; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .back-link { display: inline-block; margin-top: 25px; color: #FFD700; text-decoration: none; }
+    </style>
+</head>
+<body>
 
+    <h1>🎹 Demo Composer (20 Suoni)</h1>
+
+    <div class="grid">
+        <!-- Esempio dei pad che riproducono i file WAV locali della cartella composer/ -->
+        <button class="pad-btn" onclick="new Audio('1.wav').play()">#1 Kick</button>
+        <button class="pad-btn" onclick="new Audio('2.wav').play()">#2 Snare</button>
+        <button class="pad-btn" onclick="new Audio('3.wav').play()">#3 HiHat</button>
+        <button class="pad-btn" onclick="new Audio('4.wav').play()">#4 Crash</button>
+        <button class="pad-btn" onclick="new Audio('5.wav').play()">#5 Crash</button>
+        <button class="pad-btn" onclick="new Audio('6.wav').play()">#6 Crash</button>
+        <button class="pad-btn" onclick="new Audio('7.wav').play()">#7 Crash</button>
+        <button class="pad-btn" onclick="new Audio('8.wav').play()">#8 Crash</button>
+        <button class="pad-btn" onclick="new Audio('9.wav').play()">#9 Crash</button>
+        <button class="pad-btn" onclick="new Audio('10.wav').play()">#10 Crash</button>
+        <!-- ... fino al suon020.wav -->
+    </div>
+
+    <br>
+    <a href="../" class="back-link">⬅ Torna all'Indice Demo</a>
+
+</body>
+</html>
