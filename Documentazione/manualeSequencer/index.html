@@ -134,7 +134,8 @@
       <li><a href="#interfaccia">3. Interfaccia e Controlli</a></li>
       <li><a href="#menu-opzioni">4. Menu Tre Puntini & Audio Master</a></li>
       <li><a href="#step-config">5. Configurazione Dettagliata Step (⚙️)</a></li>
-      <li><a href="#esempio">6. Esempio Pratico</a></li>
+      <li><a href="#live">6. Il tasto LIVE</a></li>
+      <li><a href="#esempio">7. Comporre da Zero</a></li>
     </ul>
   </nav>
 
@@ -244,7 +245,7 @@
 
     <!-- SEDICESIMI -->
     <h3>3.8. Sedicesimi (1/16)</h3>
-    <p>Barra di selezione delle sotto-divisioni in sedicesimi (<code>16th #1</code>, <code>16th #2</code>, <code>16th #3</code>, <code>16th #4</code>) per selezionare la posizione esatta su cui operare. Contando “1 e e a”: #1 è il battere, #3 è il levare in ottavi (“e”), #2 e #4 sono le suddivisioni delle sincopi, delle ghost note e dello swing.</p>
+    <p>Barra di selezione dei sedicesimi: mostra i quattro del quarto scelto, con numerazione continua lungo la battuta (T1: <code>16th #1–#4</code>, T2: <code>#5–#8</code>, T3: <code>#9–#12</code>, T4: <code>#13–#16</code>). Il primo di ogni quarto è il battere, il terzo è il levare in ottavi (“e”), il secondo e il quarto servono per sincopi, ghost note e swing.</p>
 
     <!-- GRIGLIA 16 STEP / PADS / COPIA / CANCELLA -->
     <h3>3.9. Griglia 16 Step, Copia B..., Cancella B...</h3>
@@ -267,7 +268,7 @@
       <li><strong>Rotellina ⚙ (Step Config)</strong>: Posizionata in alto a sinistra sul pad; apre la finestra dei parametri fine dello step (sezione 5).</li>
       <li><strong>Indicatore Ripetizioni (1x, 2x, 3x, 4x)</strong>: Indicatore situato nell'angolo in alto a destra. Ti ricorda dove hai messo un roll.</li>
       <li><strong>Badge Mute (M) &amp; Solo (S)</strong>: Segnalatori visivi dello stato di silenziamento o isolamento della traccia. Solo su cassa e basso per controllare l'incastro; Mute a rotazione per creare break e crescendo.</li>
-      <li><strong>Click sul Pad</strong>: Attiva/Disattiva (toggle) lo step corrente alla posizione selezionata e riproduce l'anteprima audio del campione WAV.</li>
+      <li><strong>Tocco sul Pad</strong>: Suona il campione in tempo reale. Con <strong>LIVE</strong> attivo e il Sequencer in <strong>PLAY</strong>, il colpo viene anche memorizzato nello Step Sequencer (sezione 6). Senza LIVE non viene salvato.</li>
     </ul>
 
     <!-- BARRA DI TRASPORTO INFERIORE -->
@@ -279,11 +280,11 @@
       </div>
       <div class="mini red">
         <b>🔴 REC BRANO</b>
-        Registra l'uscita audio in tempo reale della canzone/pattern in un file audio. Cattura anche ciò che fai durante l'ascolto: è la tua “presa dal vivo”.
+        Registra il brano finito come audio (WAV), da riascoltare o inviare agli amici. Non aggiunge note alla griglia.
       </div>
       <div class="mini purple">
         <b>LIVE (Live Rec / Step)</b>
-        Abilita l'incisione al volo degli step suonando sui pad durante il PLAY. Lascia girare il pattern un paio di volte per entrare nel tempo, poi incidi uno strumento alla volta.
+        Registra negli step i colpi che suoni sui pad mentre il loop gira: costruisci il brano a strati (sezione 6).
       </div>
       <div class="mini green">
         <b>PLAY / PAUSA</b>
@@ -488,27 +489,104 @@
     </div>
   </section>
 
-  <!-- 6. ESEMPIO PRATICO -->
-  <section id="esempio">
-    <h2>6. Esempio Pratico: un Pattern Rock da Zero</h2>
-    <p>Tempo 120 BPM, swing 0%, una battuta. Gli step vanno da 1 a 16: T1 = 1–4, T2 = 5–8, T3 = 9–12, T4 = 13–16.</p>
+  <!-- 6. IL TASTO LIVE -->
+  <section id="live">
+    <h2>6. Il Tasto LIVE: Suonare sopra la Base</h2>
+    <p>Con <strong>LIVE</strong> costruisci il ritmo a strati, con le dita, mentre la base gira in loop.</p>
+    <ol>
+      <li><strong>La base in sottofondo:</strong> attiva <code>LIVE</code> e premi <code>▶ PLAY</code>. Il Sequencer fa girare in loop quello che hai già scritto.</li>
+      <li><strong>Tu suoni sopra:</strong> mentre la base gira, tocca i pad a tempo aggiungendo piatti, basso o chitarra.</li>
+      <li><strong>L'app registra i tuoi colpi:</strong> ogni pad che tocchi viene memorizzato all'istante nello Step Sequencer.</li>
+      <li><strong>Risultato immediato:</strong> al giro successivo senti anche i nuovi suoni, da soli, insieme al sottofondo.</li>
+    </ol>
+    <div class="callout green">
+      <b>Consiglio da musicista:</b> aggiungi uno strumento per volta. Ascolta un giro, conta “1 e 2 e 3 e 4 e”, poi suona. Se sbagli usa <code>⟲ Annulla</code>.
+    </div>
+    <h3>I due tasti che “registrano”</h3>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>Strumento</th><th>Step da attivare</th><th>Rifinitura</th></tr></thead>
+        <thead><tr><th>Tasto</th><th>A cosa serve</th></tr></thead>
         <tbody>
-          <tr><td><strong>Cassa</strong></td><td><code>1, 9, 11</code></td><td>Volume 100%</td></tr>
-          <tr><td><strong>Rullante</strong></td><td><code>5, 13</code></td><td>Volume 90%</td></tr>
-          <tr><td><strong>Hi-Hat chiuso</strong></td><td><code>1, 3, 5, 7, 9, 11, 13, 15</code></td><td>Alterna 80% e 55%</td></tr>
-          <tr><td><strong>Basso</strong></td><td><code>1, 3, 5, 7, 9, 11, 13, 15</code></td><td>Gate 1/8, nota La; sugli step 13 e 15 prova Do e Re</td></tr>
-          <tr><td><strong>Crash</strong></td><td><code>1</code></td><td>Solo nel primo pattern del ritornello</td></tr>
+          <tr><td><strong>LIVE</strong></td><td>Aggiunge colpi alla griglia mentre la base gira.</td></tr>
+          <tr><td><strong>🔴 REC</strong></td><td>Registra il brano finito in formato audio (WAV) da ascoltare o condividere.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. COMPORRE DA ZERO -->
+  <section id="esempio">
+    <h2>7. Comporre da Zero con la Griglia 16 Step 4x4</h2>
+    <p>Per scrivere un brano partendo dal vuoto attiva <code>📱 Griglia 16 Step 4x4</code>: scegli lo strumento nella barra in alto e tocca le caselle in cui deve suonare. La casella accesa indica un colpo; toccala di nuovo per spegnerla. Non serve andare a tempo.</p>
+    <p class="muted">Ogni riga della griglia è un quarto: T1 = step 1–4, T2 = 5–8, T3 = 9–12, T4 = 13–16.</p>
+
+    <h3>🎸 Esempio: “Primo Rock” (circa 1 minuto)</h3>
+    <h4>Passo 1 — Preparazione</h4>
+    <ol>
+      <li><code>⋮ → ✨ Nuovo Progetto Vuoto</code> (esporta prima ciò che vuoi conservare).</li>
+      <li><code>Preset ▾</code> → <code>01 Rock / Hard Rock Kit</code>.</li>
+      <li><code>⚙</code> → Tempo <code>100 BPM</code>, Swing <code>0%</code>.</li>
+      <li><code>🗑️ Svuota Arranger</code>.</li>
+      <li>Seleziona <code>Pattern A</code> e <code>B1</code>, poi apri la <code>Griglia 16 Step 4x4</code>.</li>
+    </ol>
+
+    <h4>Passo 2 — La strofa (Pattern A)</h4>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Strumento</th><th>Caselle da accendere</th><th>Cosa fa</th></tr></thead>
+        <tbody>
+          <tr><td><strong>#1 KICK</strong></td><td><code>1, 9, 11</code></td><td>Il battito: TUM … TUM TUM</td></tr>
+          <tr><td><strong>#2 SNARE</strong></td><td><code>5, 13</code></td><td>Risponde sul 2 e sul 4</td></tr>
+          <tr><td><strong>#3 CH HAT</strong></td><td><code>1, 3, 5, 7, 9, 11, 13, 15</code></td><td>Il motore in ottavi</td></tr>
+          <tr><td><strong>#10 BASS</strong></td><td><code>1, 3, 5, 7, 9, 11, 13, 15</code></td><td>Spinge insieme alla cassa</td></tr>
         </tbody>
       </table>
     </div>
     <ol>
-      <li>Scrivi la battuta in <code>B1</code> e usa <code>📋 Copia B1</code> per riempire le altre.</li>
-      <li>In <code>B4</code> sostituisci l'ultimo quarto con un fill di tom o un rullante con ripetizioni <code>2x</code>.</li>
-      <li>Con <code>📋 Duplica</code> crea il pattern B per il ritornello: hi-hat più aperto e crash sul primo step.</li>
-      <li>Nel Song Arranger componi: <code>+A +A +B +A +B +B</code>, poi esporta il WAV.</li>
+      <li>Premi <code>▶ PLAY</code>, ascolta e poi ferma con <code>■</code>.</li>
+      <li>Tocca <code>📋 Copia B1</code>: la battuta riempie anche B2, B3 e B4.</li>
+      <li>Vai in <code>B4</code>, scegli <code>#2 SNARE</code> e aggiungi <code>15</code> e <code>16</code>: è il fill che lancia la sezione successiva.</li>
+    </ol>
+
+    <h4>Passo 3 — Il ritornello (Pattern B)</h4>
+    <p>Tocca <code>➕ Nuovo</code>, controlla che siano selezionati <code>Pattern B</code> e <code>B1</code>, e scrivi:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Strumento</th><th>Caselle da accendere</th><th>Cosa fa</th></tr></thead>
+        <tbody>
+          <tr><td><strong>#1 KICK</strong></td><td><code>1, 7, 9, 11</code></td><td>Più spinta</td></tr>
+          <tr><td><strong>#2 SNARE</strong></td><td><code>5, 13</code></td><td>Backbeat costante</td></tr>
+          <tr><td><strong>#4 OP HAT</strong></td><td><code>3, 7, 11, 15</code></td><td>Apre il suono in levare</td></tr>
+          <tr><td><strong>#10 BASS</strong></td><td><code>1, 3, 5, 7, 9, 11, 13, 15</code></td><td>Continua a spingere</td></tr>
+          <tr><td><strong>#9 GUITAR R</strong></td><td><code>1, 9</code></td><td>Due accordi per battuta</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol>
+      <li>Tocca <code>📋 Copia B1</code>.</li>
+      <li>Torna in <code>B1</code>, scegli <code>#8 CYMBALS</code> e accendi lo step <code>1</code>: il crash apre il ritornello.</li>
+    </ol>
+
+    <h4>Passo 4 — Monta il brano</h4>
+    <p>Nel Song Arranger tocca in ordine <code>+A</code> <code>+A</code> <code>+B</code> <code>+B</code> <code>+A</code> <code>+B</code>.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Blocchi</th><th>Parte</th><th>Effetto</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A A</strong></td><td>Strofa</td><td>Presenta il groove</td></tr>
+          <tr><td><strong>B B</strong></td><td>Ritornello</td><td>Entra la chitarra, il suono si apre</td></tr>
+          <tr><td><strong>A</strong></td><td>Strofa</td><td>Un momento di respiro</td></tr>
+          <tr><td><strong>B</strong></td><td>Ritornello finale</td><td>Chiusura con energia</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Passo 5 — Ascolta, arricchisci, salva</h4>
+    <ol>
+      <li>Premi <code>■</code> poi <code>▶ PLAY</code> e ascolta tutto il brano.</li>
+      <li>Vuoi aggiungere una melodia? Attiva <code>LIVE</code> e suona <code>LEAD GUITAR</code> sopra la base (sezione 6).</li>
+      <li><code>⋮ → 📤 Esporta Progetto Json</code> per poterlo modificare in seguito.</li>
+      <li><code>⋮ → 🎵 Esporta Audio (WAV Offline)</code> per condividerlo.</li>
     </ol>
   </section>
 
