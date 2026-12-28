@@ -1,1 +1,494 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MusicOpenPad — Manuale: Schermata Sequencer</title>
+<style>
+  :root{
+    --bg:#12131C;
+    --card:#1E202E;
+    --card2:#181A26;
+    --cyan:#00E5FF;
+    --green:#00E676;
+    --gold:#FFD700;
+    --red:#FF5252;
+    --purple:#B388FF;
+    --orange:#FF9100;
+    --txt:#F3F4F6;
+    --muted:#B0BEC5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    line-height:1.55;
+    padding:20px 14px 60px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
 
+  header{text-align:center;margin-bottom:26px}
+  header h1{color:var(--cyan);font-size:1.75rem;letter-spacing:.3px;margin-bottom:6px}
+  header p{color:var(--muted);font-size:.92rem}
+  .badge{
+    display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;
+    border:1px solid rgba(0,229,255,.45);background:rgba(0,229,255,.08);
+    color:var(--cyan);font-size:.72rem;font-weight:700;letter-spacing:.5px
+  }
+
+  nav.toc{
+    background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;
+    padding:14px 16px;margin-bottom:26px
+  }
+  nav.toc b{display:block;color:var(--gold);font-size:.84rem;margin-bottom:8px;letter-spacing:.5px}
+  nav.toc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  nav.toc a{
+    display:inline-block;text-decoration:none;color:var(--txt);font-size:.8rem;font-weight:600;
+    padding:6px 12px;border-radius:10px;background:#252838;border:1px solid rgba(255,255,255,.07)
+  }
+  nav.toc a:hover{border-color:var(--cyan);color:var(--cyan)}
+
+  section{
+    background:var(--card);border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;padding:20px 18px;margin-bottom:20px
+  }
+  h2{
+    color:var(--gold);font-size:1.2rem;margin-bottom:14px;
+    border-bottom:1px solid rgba(255,255,255,.09);padding-bottom:8px
+  }
+  h3{color:var(--green);font-size:1.02rem;margin:18px 0 10px}
+  h4{color:var(--purple);font-size:.94rem;margin:14px 0 6px}
+  p{font-size:.91rem;color:var(--txt);margin-bottom:10px}
+  .muted{color:var(--muted);font-size:.85rem}
+
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:.83rem;min-width:500px}
+  th,td{padding:9px 11px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+  th{color:var(--cyan);font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.4px;background:rgba(255,255,255,.03)}
+  tr:last-child td{border-bottom:none}
+  td strong{color:#fff}
+  .chip{
+    display:inline-block;padding:2px 8px;border-radius:8px;font-size:.7rem;font-weight:700;
+    background:rgba(0,230,118,.12);border:1px solid rgba(0,230,118,.4);color:var(--green)
+  }
+  .chip.gold{background:rgba(255,215,0,.12);border-color:rgba(255,215,0,.45);color:var(--gold)}
+  .chip.cyan{background:rgba(0,229,255,.12);border-color:rgba(0,229,255,.45);color:var(--cyan)}
+  .chip.red{background:rgba(255,82,82,.12);border-color:rgba(255,82,82,.45);color:var(--red)}
+
+  ol,ul{padding-left:20px;font-size:.9rem}
+  li{margin-bottom:7px}
+
+  .callout{
+    border-left:4px solid var(--cyan);background:rgba(0,229,255,.07);
+    padding:12px 14px;border-radius:0 10px 10px 0;font-size:.87rem;margin:14px 0
+  }
+  .callout.warn{border-color:var(--gold);background:rgba(255,215,0,.07)}
+  .callout.green{border-color:var(--green);background:rgba(0,230,118,.07)}
+  .callout b{color:var(--cyan)}
+  .callout.warn b{color:var(--gold)}
+  .callout.green b{color:var(--green)}
+
+  .grid-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
+  .mini{
+    background:var(--card2);border:1px solid rgba(255,255,255,.08);border-radius:12px;
+    padding:12px 14px;font-size:.8rem
+  }
+  .mini b{display:block;color:var(--cyan);font-size:.83rem;margin-bottom:4px}
+  .mini.gold b{color:var(--gold)}
+  .mini.green b{color:var(--green)}
+  .mini.purple b{color:var(--purple)}
+  .mini.orange b{color:var(--orange)}
+  .mini.red b{color:var(--red)}
+
+  .back-btn{
+    display:inline-flex;align-items:center;gap:6px;color:var(--cyan);
+    text-decoration:none;font-weight:700;font-size:.85rem;margin-bottom:16px
+  }
+  .back-btn:hover{text-decoration:underline}
+
+  footer{text-align:center;margin-top:30px;color:var(--muted);font-size:.82rem}
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <a href="../" class="back-btn">⬅ Torna alla Documentazione Principale</a>
+
+  <header>
+    <h1>🎛️ MusicOpenPad — Manuale Sequencer</h1>
+    <p>Guida completa allo Step Sequencer, Pattern, Song Arranger e Parameter Locking per Step</p>
+    <span class="badge">DOCUMENTAZIONE UFFICIALE SEQUENCER</span>
+  </header>
+
+  <!-- TABELLA DEI CONTENUTI -->
+  <nav class="toc">
+    <b>INDICE DEI CONTENUTI</b>
+    <ul>
+      <li><a href="#panoramica">1. Panoramica Generale</a></li>
+      <li><a href="#scopo">2. A Cosa Serve</a></li>
+      <li><a href="#interfaccia">3. Interfaccia e Controlli</a></li>
+      <li><a href="#menu-opzioni">4. Menu Tre Puntini & Audio Master</a></li>
+      <li><a href="#step-config">5. Configurazione Dettagliata Step (⚙️)</a></li>
+    </ul>
+  </nav>
+
+  <!-- 1. PANORAMICA GENERALE -->
+  <section id="panoramica">
+    <h2>1. Panoramica Generale</h2>
+    <p>
+      Il <strong>Sequencer</strong> di <strong>MusicOpenPad</strong> è un ambiente avanzato per la programmazione ritmica e melodica in stile <em>hardware drum machine / step sequencer professional</em>. Integra una griglia multi-traccia basata su 16 Pad riconfigurabili, supporto per pattern multipli (A, B, C, D, ...), un <strong>Song Arranger</strong> con timeline per la struttura completa del brano, micro-timing avanzato, effetti dedicati per step (pitch, filtro LPF, delay, glide) e supporto multi-sample/round-robin.
+    </p>
+    <p>
+      L'interfaccia simula i controlli fisici delle workstation e drum machine con bordi 3D luminosi, feedback cromatico visivo, illuminazione LED dinamica e modalità duale di visualizzazione (<em>Vista Pads</em> per l'overview globale e <em>Vista Griglia 16 Step 4x4</em> per il controllo dettagliato di un singolo pad).
+    </p>
+  </section>
+
+  <!-- 2. A COSA SERVE -->
+  <section id="scopo">
+    <h2>2. A Cosa Serve</h2>
+    <p>Il Sequencer di MusicOpenPad è progettato per far fronte a tutti i requisiti di produzione ritmica e composizione:</p>
+    <ul>
+      <li><strong>Creare pattern ritmici e melodici</strong>: Programmare battute di batteria, percussioni, bassi o synth suddivise fino a 16 sedicesimi per battuta (fino a 64 step per pattern).</li>
+      <li><strong>Strutturare brani completi (Song Mode)</strong>: Organizzare i pattern nella timeline dell'Arranger per costruire sequenze musicali articolate (Intro, Strofa, Ritornello, Bridge, Outro).</li>
+      <li><strong>Registrare in tempo reale e step-by-step</strong>: Inserire colpi a griglia ferma o inciderli al volo durante il playback con la modalità <strong>LIVE</strong>.</li>
+      <li><strong>Scolpire ciascun colpo (Per-Step Parameter Locking)</strong>: Modificare volume, intonazione cromatica, micro-timing offset, filtri passa-basso, delay, glide e ripetizioni (ratcheting/roll) su ogni singolo step.</li>
+      <li><strong>Esportazione professionale</strong>: Convertire le composizioni in file audio stereo WAV offline ad alta fedeltà o in file MIDI per DAW esterne.</li>
+    </ul>
+  </section>
+
+  <!-- 3. INTERFACCIA E CONTROLLI -->
+  <section id="interfaccia">
+    <h2>3. Descrizione Dettagliata delle Funzioni dell'Interfaccia</h2>
+
+    <!-- FRECCIOLINE ANNULLA/RIPETI -->
+    <h3>3.1. Due Freccioline in Alto a Sinistra (Undo / Redo)</h3>
+    <div class="grid-buttons">
+      <div class="mini cyan">
+        <b>⟲ Pulsante Annulla (Undo)</b>
+        Annulla l'ultima azione eseguita sul sequencer (inserimento step, cancellazione battuta, cambio parametro).
+      </div>
+      <div class="mini cyan">
+        <b>⟳ Pulsante Ripeti (Redo)</b>
+        Ripristina l'operazione precedentemente annullata.
+      </div>
+    </div>
+
+    <!-- PRESET -->
+    <h3>3.2. Preset ▾ (Menu Generi e Kit Musicali)</h3>
+    <p>Menu a discesa dorato in alto a destra per il caricamento istantaneo di kit preconfigurati:</p>
+    <ul>
+      <li><span class="chip gold">🎸 Load Rocks Instruments</span> — Carica la strumentazione e i campioni rock classici.</li>
+      <li><span class="chip">🎸 01 Rock / Hard Rock Kit</span> — Kit di batteria ed effetti ad alto impatto rock/hard rock.</li>
+      <li><span class="chip">☕ 02 Lo-Fi Chill & Hip-Hop Kit</span> — Campioni vinile, kick caldi e rullanti morbidi Lo-Fi.</li>
+      <li><span class="chip">🕺 03 Funk & Disco Groove Kit</span> — Percussioni funk, hi-hat aperti e groove disco.</li>
+      <li><span class="chip">🎷 04 Jazz & Swing Acoustic Kit</span> — Batterie acustiche spazzolate per ritmi jazz/swing.</li>
+      <li><span class="chip">⚡ 05 Heavy Metal & Shred Kit</span> — Doppia cassa, rullante incisivo ed effetti aggressivi.</li>
+    </ul>
+
+    <!-- ROTELLINA IMPOSTAZIONI AUDIO MASTER -->
+    <h3>3.3. Rotellina ⚙ (Impostazioni Audio Master)</h3>
+    <p>Pulsante circolare verde scuro in alto a destra. Apre la finestra di configurazione globale dell'engine audio (<strong>MasterAudioSettingsDialog</strong>).</p>
+
+    <!-- PATTERN, NUOVO, DUPLICA -->
+    <h3>3.4. Pattern, ➕ Nuovo, 📋 Duplica</h3>
+    <div class="grid-buttons">
+      <div class="mini gold">
+        <b>Pattern A, B, C, D...</b>
+        Pill scrollabili per navigare ed editare i diversi pattern disponibili nel progetto.
+      </div>
+      <div class="mini green">
+        <b>➕ Nuovo</b>
+        Crea un nuovo pattern pulito assegnando automaticamente la lettera successiva.
+      </div>
+      <div class="mini purple">
+        <b>📋 Duplica</b>
+        Duplica il pattern selezionato per creare istantaneamente variazioni e filtri ritmici.
+      </div>
+    </div>
+
+    <!-- SONG ARRANGER -->
+    <h3>3.5. Song Arranger & Svuota Arranger</h3>
+    <p>Pannello incassato per la composizione della struttura completa della canzone:</p>
+    <ul>
+      <li><strong>Info Brano & Timer (⏱️ MM:SS / MM:SS)</strong>: Mostra il tempo di riproduzione trascorso e la durata totale del brano. Un click su <em>"🎶 Song"</em> apre la scheda dettagliata.</li>
+      <li><strong>Barra di Scrubbing</strong>: Slider per lo spostamento rapido lungo la linea temporale della canzone.</li>
+      <li><strong>Scrollable Timeline Chips</strong>: Sequenza di pattern programmati nel brano (es. <code>1.A</code>, <code>2.A</code>, <code>3.B</code>). Il blocco attivo s'illumina in verde e include il pulsante <code>X</code> per la rimozione.</li>
+      <li><strong>🗑️ Svuota Arranger</strong>: Rimuove istantaneamente tutti i pattern accodati nella timeline.</li>
+    </ul>
+
+    <!-- AGGIUNGI A, B, C -->
+    <h3>3.6. Pulsanti + Aggiungi A, B, C...</h3>
+    <p>Serie di tasti rapidi (<code>+ A</code>, <code>+ B</code>, <code>+ C</code>, ...) nella barra dell'Arranger per accodare istantaneamente il relativo pattern in fondo al brano.</p>
+
+    <!-- BAR E BEAT -->
+    <h3>3.7. BAR e BEAT</h3>
+    <div class="grid-buttons">
+      <div class="mini gold">
+        <b>BAR (B1, B2, B3, B4)</b>
+        Seleziona la battuta attiva da visualizzare/editare (fino a 4 battute, 64 step per pattern).
+      </div>
+      <div class="mini cyan">
+        <b>BEAT (T1, T2, T3, T4)</b>
+        Seleziona il quarto (tempo) specifico all'interno della battuta attiva.
+      </div>
+    </div>
+
+    <!-- SEDICESIMI -->
+    <h3>3.8. Sedicesimi (1/16)</h3>
+    <p>Barra di selezione delle sotto-divisioni in sedicesimi (<code>16th #1</code>, <code>16th #2</code>, <code>16th #3</code>, <code>16th #4</code>) per selezionare la posizione esatta su cui operare.</p>
+
+    <!-- GRIGLIA 16 STEP / PADS / COPIA / CANCELLA -->
+    <h3>3.9. Griglia 16 Step, Copia B..., Cancella B...</h3>
+    <ul>
+      <li><strong>📱 Griglia 16 Step 4x4 / 🎛 Vista Pads</strong>: Commuta la modalità di visualizzazione dell'interfaccia:
+        <ul>
+          <li><em>Vista Pads (Default)</em>: Mostra la griglia dei 16 Pad hardware con indicatori visivi di presenza step, mute e solo.</li>
+          <li><em>Vista Griglia 16 Step 4x4</em>: Mostra la matrice 4x4 dei 16 step della battuta per un singolo Pad scelto dalla barra <code>#1..#16</code>, evidenziando colpi, roll e pitch per ciascun quarto (T1..T4).</li>
+        </ul>
+      </li>
+      <li><strong>📋 Copia B[x]</strong>: Copia la configurazione degli step della battuta attiva (es. <code>B1</code>) e la duplica su tutte le altre battute del pattern.</li>
+      <li><strong>🗑 Cancella B[x]</strong>: Azzera tutti gli step presenti nella battuta selezionata.</li>
+    </ul>
+
+    <!-- PADS E OGNI TASTO PIÙ WAV -->
+    <h3>3.10. Pads e Ogni Tasto più WAV</h3>
+    <p>Griglia dei <strong>16 Pad hardware</strong> con bordi 3D luminosi:</p>
+    <ul>
+      <li>Nome pulito del file WAV caricato e codice colore LED personalizzato.</li>
+      <li><strong>Rotellina ⚙ (Step Config)</strong>: Posizionata in alto a sinistra sul pad; apre la finestra dei parametri fine dello step.</li>
+      <li><strong>Indicatore Ripetizioni (1x, 2x, 3x, 4x)</strong>: Indicatore situato nell'angolo in alto a destra.</li>
+      <li><strong>Badge Mute (M) & Solo (S)</strong>: Segnalatori visivi dello stato di silenziamento o isolamento della traccia.</li>
+      <li><strong>Click sul Pad</strong>: Attiva/Disattiva (toggle) lo step corrente alla posizione selezionata e riproduce l'anteprima audio del campione WAV.</li>
+    </ul>
+
+    <!-- BARRA DI TRASPORTO INFERIORE -->
+    <h3>3.11. Barra di Trasporto Inferiore: Chiudi, REC BRANO, LIVE, PLAY, STOP</h3>
+    <div class="grid-buttons">
+      <div class="mini">
+        <b>Chiudi</b>
+        Torna alla schermata Pad principale.
+      </div>
+      <div class="mini red">
+        <b>🔴 REC BRANO</b>
+        Registra l'uscita audio in tempo reale della canzone/pattern in un file audio.
+      </div>
+      <div class="mini purple">
+        <b>LIVE (Live Rec / Step)</b>
+        Abilita l'incisione al volo degli step suonando sui pad durante il PLAY.
+      </div>
+      <div class="mini green">
+        <b>PLAY / PAUSA</b>
+        Avvia o mette in pausa la riproduzione in loop del pattern o della Song.
+      </div>
+      <div class="mini red">
+        <b>STOP ⏹</b>
+        Ferma la riproduzione e riporta la testina al primo step (B1, T1).
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MENU TRE PUNTINI & AUDIO MASTER -->
+  <section id="menu-opzioni">
+    <h2>4. Menu Tre Puntini ⋮ & Impostazioni Audio Master</h2>
+
+    <h3>Menu Altre Opzioni (⋮)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Voce Menu</th>
+            <th>Descrizione e Funzione</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🎛️ Impostazioni Audio Master</strong></td>
+            <td>Apre la finestra delle impostazioni audio generali (BPM, Volume, Compressore, Swing, Humanizer).</td>
+          </tr>
+          <tr>
+            <td><strong>✨ Nuovo Progetto Vuoto</strong></td>
+            <td>Azzera completamente pad, pattern e timeline creando un progetto pulito.</td>
+          </tr>
+          <tr>
+            <td><strong>📥 Importa Progetto/Kit</strong></td>
+            <td>Carica file <code>.json</code> o archivi kit zip da memoria interna.</td>
+          </tr>
+          <tr>
+            <td><strong>📤 Esporta Progetto Json</strong></td>
+            <td>Salva la struttura completa del progetto in formato JSON.</td>
+          </tr>
+          <tr>
+            <td><strong>🎵 Esporta Audio (WAV Offline)</strong></td>
+            <td>Genera il rendering audio offline stereo WAV ad alta fedeltà del brano o pattern.</td>
+          </tr>
+          <tr>
+            <td><strong>🎹 Esporta MIDI</strong></td>
+            <td>Esporta le tracce ritmiche e melodiche in un file <code>.mid</code> per DAW esterne.</td>
+          </tr>
+          <tr>
+            <td><strong>🌐 Demo</strong></td>
+            <td>Apre il browser integrato per ascoltare i brani e i preset di esempio ufficiali.</td>
+          </tr>
+          <tr>
+            <td><strong>📖 Manuale Online</strong></td>
+            <td>Apre la documentazione web aggiornata dell'applicazione.</td>
+          </tr>
+          <tr>
+            <td><strong>❓ Guida & Manuale</strong></td>
+            <td>Apre la finestra tutorial interna con le istruzioni rapide.</td>
+          </tr>
+          <tr>
+            <td><strong>📜 Crediti & Licenze</strong></td>
+            <td>Mostra crediti e informazioni sulle licenze software.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Dettaglio Impostazioni Audio Master (⚙️ Master Settings)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Parametro</th>
+            <th>Range / Valori</th>
+            <th>Descrizione Dettagliata</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🎵 Tempo Globale (BPM)</strong></td>
+            <td><code>60 BPM</code> .. <code>200 BPM</code></td>
+            <td>Regola la velocità di riproduzione del sequencer con pulsanti `-1`, `+1` e slider fine.</td>
+          </tr>
+          <tr>
+            <td><strong>📣 Volume Master</strong></td>
+            <td><code>0%</code> .. <code>100%</code> (0.0 .. 1.0)</td>
+            <td>Regola il livello del segnale di uscita audio totale del progetto.</td>
+          </tr>
+          <tr>
+            <td><strong>🎛 Compressore Soglia (Threshold)</strong></td>
+            <td><code>-24.0 dB</code> .. <code>0.0 dB</code></td>
+            <td>Imposta la soglia d'intervento del compressore dinamico master per contenere i picchi.</td>
+          </tr>
+          <tr>
+            <td><strong>🎚 Compressore Rapporto (Ratio)</strong></td>
+            <td><code>1.0:1</code> .. <code>10.0:1</code></td>
+            <td>Imposta la quantità di compressione master (1.0 = nessuna compressione, 10.0 = limiter spinto).</td>
+          </tr>
+          <tr>
+            <td><strong>🎷 Swing / Groove</strong></td>
+            <td><code>0%</code> .. <code>75%</code></td>
+            <td>Sfasa temporalmente i sedicesimi dispari per conferire andamento swingato o shuffle.</td>
+          </tr>
+          <tr>
+            <td><strong>🎲 Humanizer</strong></td>
+            <td><code>0%</code> .. <code>100%</code></td>
+            <td>Introduce micro-variazioni casuali sul timing e sul volume di ogni colpo per simulare l'esecuzione umana.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. CONFIGURAZIONE DETTAGLIATA STEP -->
+  <section id="step-config">
+    <h2>5. Configurazione Dettagliata per Ogni Tasto / Step (⚙️ Step Config Dialog)</h2>
+    <p>
+      Cliccando sull'icona della rotellina ⚙ situata nell'angolo in alto a sinistra di qualsiasi pad o step, si apre il dialog <strong>Step Config</strong>, che permette la personalizzazione chirurgica del singolo colpo (Parameter Locking):
+    </p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Parametro Step</th>
+            <th>Range / Selezione</th>
+            <th>Spiegazione Dettagliata</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Stato Traccia (#Pad)</strong></td>
+            <td><span class="chip red">Muted (M)</span> / <span class="chip gold">Solo ON (S)</span></td>
+            <td>Consente di mutare o mettere in solo l'intera traccia del pad direttamente all'interno della configurazione step.</td>
+          </tr>
+          <tr>
+            <td><strong>Ripetizioni (Roll / Hits)</strong></td>
+            <td><code>Off</code>, <code>1x</code>, <code>2x</code>, <code>3x</code>, <code>4x</code></td>
+            <td>Suddivide lo step in colpi ravvicinati (ratcheting) per eseguire roll di rullante e hi-hat veloci in stile Trap.</td>
+          </tr>
+          <tr>
+            <td><strong>Durata Nota (Gate Length)</strong></td>
+            <td><code>1/16</code>, <code>1/8</code>, <code>1/4</code>, <code>1/2</code>, <code>1/1</code></td>
+            <td>Regola la durata del gate dell'audio. 1/16 è la lunghezza standard, mentre 1/1 estende la riproduzione per suoni lunghi e droni.</td>
+          </tr>
+          <tr>
+            <td><strong>Volume Step</strong></td>
+            <td><code>0%</code> .. <code>100%</code> (0.0 .. 1.0)</td>
+            <td>Controlla la velocity / ampiezza specifica dello step per creare accenti dinamici e ghost note.</td>
+          </tr>
+          <tr>
+            <td><strong>Pitch / Nota & Tastiera</strong></td>
+            <td>
+              <code>Ottava -1, 0, +1</code><br>
+              Tastiera 12 tasti (C..B)<br>
+              Slider: <code>-12</code> .. <code>+12 semitoni</code>
+            </td>
+            <td>
+              Modifica l'intonazione dello step. La mini-tastiera cromatica a 12 tasti (C, C#, D, Eb, E, F, F#, G, Ab, A, Bb, B) e il selettore di ottava consentono di intonare note precise per linee di basso 808 e arpeggi.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Delay Step</strong></td>
+            <td><code>0 ms</code> .. <code>500 ms</code></td>
+            <td>Imposta un ritardo di riproduzione specifico sul colpo per generare effetti di eco e ripercussione ritmica.</td>
+          </tr>
+          <tr>
+            <td><strong>Filtro LPF Step</strong></td>
+            <td><code>200 Hz</code> .. <code>20.000 Hz</code> (Off a 20kHz)</td>
+            <td>Filtro passa-basso dedicato al singolo step. Abbassando i Hz si eliminano le frequenze acute rendendo il colpo più scuro.</td>
+          </tr>
+          <tr>
+            <td><strong>Micro-Timing (Offset ms)</strong></td>
+            <td><code>-40 ms</code> .. <code>+40 ms</code></td>
+            <td>Sposta lo step in anticipo (valori negativi, <em>pushed</em>) o in ritardo (valori positivi, <em>dragged</em>) rispetto alla griglia rigida per creare groove umano.</td>
+          </tr>
+          <tr>
+            <td><strong>Pitch Glide / Bend</strong></td>
+            <td><code>0 ms</code> (Off) .. <code>300 ms</code></td>
+            <td>Regola la durata della transizione fluida d'intonazione (portamento/pitch bend) dal pitch precedente a quello attuale.</td>
+          </tr>
+          <tr>
+            <td><strong>Variante WAV Step</strong></td>
+            <td><code>Auto</code>, <code>WAV 1</code>, <code>WAV 2</code>, <code>WAV 3</code>, <code>WAV 4</code></td>
+            <td>Seleziona lo strato di campionamento (layer multi-sample) specifico da riprodurre su questo step per variare il timbro.</td>
+          </tr>
+          <tr>
+            <td><strong>Reset Step (⟲)</strong></td>
+            <td>Pulsante rosso <code>⟲ Reset Step</code></td>
+            <td>Azzera istantaneamente tutti i parametri dello step ripristinando i valori di default.</td>
+          </tr>
+          <tr>
+            <td><strong>Conferma (✓ OK)</strong></td>
+            <td>Pulsante verde <code>✓ OK</code></td>
+            <td>Applica e salva le modifiche apportate allo step e chiude la finestra.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>MusicOpenPad · <a href="../">⬅ Torna all'indice della documentazione</a></p>
+  </footer>
+
+</div>
+
+</body>
+</html>
