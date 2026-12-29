@@ -6,6 +6,9 @@
 <title>MusicOpenPad - Demo Sequencer: Primo Rock</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+html{-webkit-text-size-adjust:none;text-size-adjust:none}
+button{white-space:nowrap;overflow:hidden;touch-action:manipulation}
+#screen{position:fixed;left:0;right:0;top:0;bottom:calc(46px + env(safe-area-inset-bottom));overflow:hidden}
 body{background:#111318;color:#fff;height:100dvh;overflow:hidden}
 #stage{position:absolute;left:50%;top:0;width:400px;height:800px;transform-origin:top center;display:flex;flex-direction:column;gap:6px;padding:6px 10px}
 button{font:inherit;color:#e5e7eb;font-weight:700;background:#1f2230;border:2px solid #353a4a;border-radius:12px;font-size:12px}
@@ -65,14 +68,32 @@ button{font:inherit;color:#e5e7eb;font-weight:700;background:#1f2230;border:2px 
 .hand{position:absolute;left:0;top:0;width:36px;height:44px;pointer-events:none;z-index:6;display:none;filter:drop-shadow(2px 4px 3px #000a)}
 #start{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:8}
 #start button{background:#f8d878;color:#222;border:0;border-radius:30px;padding:16px 30px;font-size:18px}
-#ctl{position:fixed;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;gap:6px;padding:0 8px;background:#1b1d26;z-index:9}
+#ctl{position:fixed;left:0;right:0;bottom:0;height:calc(46px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)!important;display:flex;align-items:center;gap:6px;padding:0 8px;background:#1b1d26;z-index:9}
 #ctl button{background:#2b2f3d;border:0;border-radius:10px;height:36px;min-width:42px}
 #seek{flex:1;min-width:0;accent-color:#f8d878}
 #clock{font-size:12px;font-weight:700;width:38px;text-align:center}
+/* schermi bassi: righe piu' compatte, stessa disposizione */
+#stage.compact{gap:4px;padding-top:4px;padding-bottom:4px}
+.compact .round{width:36px;height:36px;font-size:16px}
+.compact #preset,.compact .tall{height:32px}
+.compact #arr{height:100px;padding:4px 10px;gap:3px}
+.compact #chips{height:24px}.compact #adds button{height:24px}
+.compact .sm{height:29px}
+.compact #view,.compact #copy,.compact #del{height:32px}
+.compact #tip{height:36px;font-size:11.5px}
+.compact #bottom button{height:38px}
+.compact #pads,.compact #grid{gap:4px}
+.compact .pad{padding:16px 6px 0;border-bottom-width:4px}
+.compact .pad small{top:3px;font-size:12px}.compact .pad em{top:4px}
+.compact #steps{gap:3px}.compact #stitle{font-size:12px}
+.compact #strip,.compact #inner button{height:30px}
+.compact .st{font-size:9.5px;line-height:1.2}.compact .st b{font-size:13px}
+#view{font-size:11px;padding:0 2px}
+.compact .pop{gap:3px}.compact .pop button{height:34px}
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="screen"><div id="stage">
  <div class="row"><button class="round" id="undo">↶</button><button class="round" id="redo">↷</button><button id="preset">🎸 Preset ▾</button><button class="round" id="gear">⚙</button><button class="round" id="more">⋮</button></div>
  <div class="row" id="patterns"><button class="tall" id="pA">Pattern A</button><button class="tall" id="pB">Pattern B</button><button class="tall" id="new">➕ Nuovo</button><button class="tall" id="dup">📋 Duplica</button></div>
  <div id="arr">
@@ -91,7 +112,7 @@ button{font:inherit;color:#e5e7eb;font-weight:700;background:#1f2230;border:2px 
  <div class="pop" id="mPreset"><button>🎸 Load Rocks Instruments</button><button id="rock">🎸 01 Rock / Hard Rock Kit</button><button>☕ 02 Lo-Fi Chill &amp; Hip-Hop Kit</button><button>🕺 03 Funk &amp; Disco Groove Kit</button><button>🎷 04 Jazz &amp; Swing Acoustic Kit</button><button>⚡ 05 Heavy Metal &amp; Shred Kit</button></div>
  <div class="pop" id="mGear"><div>🎛️ Impostazioni Audio Master</div><div id="vals"></div><button id="t100">🎵 Tempo: 100 BPM</button><button id="sw0">🎷 Swing: 0%</button><button id="gok">✓ Chiudi</button></div>
  <div id="toast"></div>
-</div>
+</div></div>
 <div id="ctl"><button id="back" aria-label="Indietro 10 secondi">⏪10</button><button id="toggle" aria-label="Avvia o pausa">▶</button><button id="fwd" aria-label="Avanti 10 secondi">10⏩</button><input id="seek" type="range" min="0" step="0.1" value="0" aria-label="Posizione"><span id="clock">0:00</span></div>
 <div id="start"><button>▶ Avvia demo</button></div>
 <script>
@@ -241,6 +262,7 @@ function paint(now){
 function point(id){
   const r=$(id).getBoundingClientRect(),o=$('stage').getBoundingClientRect();
   const side=$(id).closest('.pop')||id==='more'||id==='preset'||id==='gear'; // sui comandi il dito tocca il bordo, la scritta resta leggibile
+  scale=o.width/400;
   return[((side?r.right-14:r.left+r.width/2)-o.left)/scale,(r.top+r.height*(side?.7:.62)-o.top)/scale];
 }
 const HOLD=.14;
@@ -257,7 +279,7 @@ function draw(now){
     let p=null,q=null;
     for(let i=j-1;i>=0;i--)if(mine(taps[i])){p=taps[i];break}
     if(next&&mine(next))q=next;
-    let [x,y]=p?point(p.id):[n?300:100,770],lift=0;
+    let [x,y]=p?point(p.id):[n?300:100,$('stage').offsetHeight-30],lift=0;
     if(q){const arrive=q.t-(q.hover||0),from=Math.max(arrive-(q.hover?.7:.45),prev?prev.t+HOLD:0),to=point(q.id);
       let u=Math.min(1,Math.max(0,(now-from)/(arrive-from)));lift=Math.sin(Math.PI*u)*10;u=u*u*(3-2*u);x+=(to[0]-x)*u;y+=(to[1]-y)*u}
     const busy=(cur&&mine(cur))||q;
@@ -356,7 +378,14 @@ function sound(e,t){
 
 /* ---------- comandi della demo ---------- */
 let pos=0,t0=0,next=0,raf,running=false;
-function fit(){scale=Math.min((innerHeight-46)/800,innerWidth/400);$('stage').style.transform=`translateX(-50%) scale(${scale})`}
+// la schermata occupa tutta la larghezza del telefono; l'altezza si adatta allo spazio libero
+function fit(){
+  const W=$('screen').clientWidth,H=$('screen').clientHeight,st=$('stage');
+  scale=Math.min(W/400,H/640);
+  const h=Math.min(860,H/scale);
+  st.style.height=h+'px';st.classList.toggle('compact',h<760);
+  st.style.transform=`translateX(-50%) scale(${scale})`;
+}
 function frame(){
   pos=Math.min(END,ctx.currentTime-t0);
   while(next<sounds.length&&sounds[next].t<=pos+.08){const e=sounds[next++];sound(e,Math.max(ctx.currentTime,t0+e.t))}
@@ -371,7 +400,10 @@ $('toggle').onclick=()=>running?pause():play();
 $('back').onclick=()=>seek(pos-10);$('fwd').onclick=()=>seek(pos+10);
 $('seek').max=END;$('seek').oninput=e=>seek(+e.target.value);
 $('start').onclick=play;
-addEventListener('resize',()=>{fit();draw(pos)});
+const refit=()=>{fit();draw(pos)};
+addEventListener('resize',refit);addEventListener('orientationchange',()=>setTimeout(refit,300));
+if(window.visualViewport)visualViewport.addEventListener('resize',refit);
+if(window.ResizeObserver)new ResizeObserver(refit).observe($('screen'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause()});
 fit();draw(0);
 </script>
