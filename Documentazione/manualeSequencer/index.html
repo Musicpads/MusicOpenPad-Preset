@@ -111,6 +111,8 @@
   footer{text-align:center;margin-top:30px;color:var(--muted);font-size:.82rem}
   footer a{color:var(--cyan);text-decoration:none;font-weight:700}
   footer a:hover{text-decoration:underline}
+  #esempio table{min-width:0}
+  @media (max-width:480px){#esempio th,#esempio td{padding:7px 6px}section{padding:16px 12px}}
 </style>
 </head>
 <body>
@@ -530,22 +532,24 @@
   <section id="esempio">
     <h2>7. Comporre da Zero con la Griglia 16 Step 4x4</h2>
     <p>Per scrivere un brano partendo dal vuoto attiva <code>📱 Griglia 16 Step 4x4</code>: scegli lo strumento nella barra in alto e tocca le caselle in cui deve suonare. La casella accesa indica un colpo; toccala di nuovo per spegnerla. Non serve andare a tempo.</p>
-    <p class="muted">Ogni riga della griglia è un quarto: T1 = step 1–4, T2 = 5–8, T3 = 9–12, T4 = 13–16.</p>
+    <p class="muted">Ogni riga della griglia è un quarto: T1 = step 1–4, T2 = 5–8, T3 = 9–12, T4 = 13–16. La barra degli strumenti scorre di lato: trascinala per raggiungere quelli non visibili.</p>
 
-    <h3>🎸 Esempio: “Primo Rock” (circa 1 minuto)</h3>
+    <h3>🎸 Esempio: “Primo Rock” (brano di circa 1 minuto)</h3>
+
     <h4>Passo 1 — Preparazione</h4>
     <ol>
-      <li><code>⋮ → ✨ Nuovo Progetto Vuoto</code> (esporta prima ciò che vuoi conservare).</li>
-      <li><code>Preset ▾</code> → <code>01 Rock / Load Rocks Instruments</code>.</li>
-      <li><code>⚙</code> → Tempo <code>100 BPM</code>, Swing <code>0%</code>.</li>
-      <li><code>🗑️ Svuota Arranger</code>.</li>
+      <li>Tocca i tre puntini <code>⋮</code> in alto a destra → <code>✨ Nuovo Progetto Vuoto</code> (esporta prima ciò che vuoi conservare).</li>
+      <li>Tocca <code>🎸 Preset ▾</code> → <code>🎸 Load Rocks Instruments</code>.</li>
+      <li>Tocca la rotellina <code>⚙</code>: imposta Tempo <code>100 BPM</code>, lascia lo Swing a <code>0%</code> e conferma con <code>✓ Chiudi</code>.</li>
+      <li>Tocca <code>🗑️ Svuota Arranger</code>.</li>
       <li>Seleziona <code>Pattern A</code> e <code>B1</code>, poi apri la <code>Griglia 16 Step 4x4</code>.</li>
     </ol>
 
     <h4>Passo 2 — La strofa (Pattern A)</h4>
+    <p>In <code>B1</code> scegli uno strumento alla volta e accendi le sue caselle:</p>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>Strumento</th><th>Caselle da accendere</th><th>Cosa fa</th></tr></thead>
+        <thead><tr><th>Strumento</th><th>Caselle</th><th>Cosa fa</th></tr></thead>
         <tbody>
           <tr><td><strong>#1 KICK</strong></td><td><code>1, 9, 11</code></td><td>Il battito: TUM … TUM TUM</td></tr>
           <tr><td><strong>#2 SNARE</strong></td><td><code>5, 13</code></td><td>Risponde sul 2 e sul 4</td></tr>
@@ -555,16 +559,16 @@
       </table>
     </div>
     <ol>
-      <li>Premi <code>▶ PLAY</code>, ascolta e poi ferma con <code>■</code>.</li>
+      <li>Premi <code>▶ PLAY</code> per ascoltare la battuta, poi ferma con <code>■</code>.</li>
       <li>Tocca <code>📋 Copia B1</code>: la battuta riempie anche B2, B3 e B4.</li>
-      <li>Vai in <code>B4</code>, scegli <code>#2 SNARE</code> e aggiungi <code>15</code> e <code>16</code>: è il fill che lancia la sezione successiva.</li>
+      <li>Seleziona <code>B4</code>, scegli <code>#2 SNARE</code> e aggiungi le caselle <code>15</code> e <code>16</code>: è il fill che lancia la sezione successiva.</li>
     </ol>
 
     <h4>Passo 3 — Il ritornello (Pattern B)</h4>
     <p>Tocca <code>➕ Nuovo</code>, controlla che siano selezionati <code>Pattern B</code> e <code>B1</code>, e scrivi:</p>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>Strumento</th><th>Caselle da accendere</th><th>Cosa fa</th></tr></thead>
+        <thead><tr><th>Strumento</th><th>Caselle</th><th>Cosa fa</th></tr></thead>
         <tbody>
           <tr><td><strong>#1 KICK</strong></td><td><code>1, 7, 9, 11</code></td><td>Più spinta</td></tr>
           <tr><td><strong>#2 SNARE</strong></td><td><code>5, 13</code></td><td>Backbeat costante</td></tr>
@@ -576,7 +580,7 @@
     </div>
     <ol>
       <li>Tocca <code>📋 Copia B1</code>.</li>
-      <li>Torna in <code>B1</code>, scegli <code>#8 CYMBALS</code> e accendi lo step <code>1</code>: il crash apre il ritornello.</li>
+      <li>Con <code>B1</code> selezionata, scegli <code>#8 CYMBALS</code> e accendi la casella <code>1</code>: il crash apre il ritornello. Aggiungilo <strong>dopo</strong> la copia, così resta solo in B1.</li>
     </ol>
 
     <h4>Passo 4 — Monta il brano</h4>
@@ -593,12 +597,25 @@
       </table>
     </div>
 
-    <h4>Passo 5 — Ascolta, arricchisci, salva</h4>
+    <h4>Passo 5 — Ascolta il brano</h4>
     <ol>
-      <li>Premi <code>■</code> poi <code>▶ PLAY</code> e ascolta tutto il brano.</li>
-      <li>Vuoi aggiungere una melodia? Attiva <code>LIVE</code> e suona <code>LEAD GUITAR</code> sopra la base (sezione 6).</li>
-      <li><code>⋮ → 📤 Esporta Progetto Json</code> per poterlo modificare in seguito.</li>
-      <li><code>⋮ → 🎵 Esporta Audio (WAV Offline)</code> per condividerlo.</li>
+      <li>Premi <code>▶ PLAY</code> e ascolta tutto senza interrompere.</li>
+      <li>Alla fine tocca <code>■</code>.</li>
+    </ol>
+
+    <h4>Passo 6 — Aggiungi la melodia con LIVE</h4>
+    <ol>
+      <li>Tocca <code>🎛 Vista Pads</code> e seleziona <code>Pattern B</code>.</li>
+      <li>Attiva <code>LIVE</code>, poi premi <code>▶ PLAY</code>.</li>
+      <li>Tocca <code>LEAD GUITAR</code> sul primo tempo di ogni battuta: una volta per battuta, quattro in tutto.</li>
+      <li>Al giro successivo ascolta: la melodia suona da sola insieme alla base.</li>
+      <li>Ferma con <code>■</code>.</li>
+    </ol>
+
+    <h4>Passo 7 — Salva ed esporta</h4>
+    <ol>
+      <li>Tocca <code>⋮</code> → <code>📤 Esporta Progetto Json</code> per poter modificare il brano in seguito.</li>
+      <li>Tocca di nuovo <code>⋮</code> → <code>🎵 Esporta Audio (WAV Offline)</code> per ascoltarlo e condividerlo.</li>
     </ol>
   </section>
 
