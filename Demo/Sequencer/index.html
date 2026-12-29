@@ -109,7 +109,7 @@ button{font:inherit;color:#e5e7eb;font-weight:700;background:#1f2230;border:2px 
  <div id="tip"></div>
  <div class="row" id="bottom"><button id="close">Chiudi</button><button id="rec">🔴 REC</button><button id="live">LIVE</button><button id="play">▶ PLAY</button><button id="stop">■</button></div>
  <div class="pop" id="mMore"><button id="newproj">✨ Nuovo Progetto Vuoto</button><button>📥 Importa Progetto/Kit</button><button id="expj">📤 Esporta Progetto Json</button><button id="expw">🎵 Esporta Audio (WAV Offline)</button><button>🎹 Esporta MIDI</button></div>
- <div class="pop" id="mPreset"><button>🎸 Load Rocks Instruments</button><button id="rock">🎸 01 Rock / Hard Rock Kit</button><button>☕ 02 Lo-Fi Chill &amp; Hip-Hop Kit</button><button>🕺 03 Funk &amp; Disco Groove Kit</button><button>🎷 04 Jazz &amp; Swing Acoustic Kit</button><button>⚡ 05 Heavy Metal &amp; Shred Kit</button></div>
+ <div class="pop" id="mPreset"><button id="loadrocks">🎸 Load Rocks Instruments</button><button>🎸 01 Rock / Hard Rock Kit</button><button>☕ 02 Lo-Fi Chill &amp; Hip-Hop Kit</button><button>🕺 03 Funk &amp; Disco Groove Kit</button><button>🎷 04 Jazz &amp; Swing Acoustic Kit</button><button>⚡ 05 Heavy Metal &amp; Shred Kit</button></div>
  <div class="pop" id="mGear"><div>🎛️ Impostazioni Audio Master</div><div id="vals"></div><button id="t100">🎵 Tempo: 100 BPM</button><button id="sw0">🎷 Swing: 0%</button><button id="gok">✓ Chiudi</button></div>
  <div id="toast"></div>
 </div></div>
@@ -171,7 +171,7 @@ say('Passo 1 — Preparazione',1.2);
 slow('more','Tocca i tre puntini ⋮ in alto a destra',s=>s.menu='mMore');
 slow('newproj','Scegli ✨ Nuovo Progetto Vuoto',s=>{s.menu=null;s.pats={A:pattern()};s.pat='A'});
 slow('preset','Tocca 🎸 Preset ▾',s=>s.menu='mPreset');
-slow('rock','Scegli 🎸 01 Rock / Hard Rock Kit',s=>s.menu=null);
+slow('loadrocks','Scegli 🎸 Load Rocks Instruments',s=>s.menu=null);
 slow('gear','Tocca la rotellina ⚙ per impostare tempo e swing',s=>s.menu='mGear');
 slow('t100','Imposta il Tempo a 100 BPM',s=>s.bpm=100);
 slow('sw0','Lascia lo Swing a 0%');
